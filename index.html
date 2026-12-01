@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>資工系會展示館</title>
+<title>南臺資工系學會｜展示館</title>
+<meta name="description" content="南臺科技大學資訊工程系學會一年的會務：七場活動、系會文化、制度與公開帳目。">
+<link rel="icon" type="image/png" sizes="96x96" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="南臺資工系學會">
+<meta property="og:title" content="南臺資工系學會｜展示館">
+<meta property="og:description" content="七場活動、系會文化、制度與公開帳目，一路滑下去看完這一年。">
+<meta property="og:url" content="https://stust-csiesa.github.io/csiesa-showcase/">
+<meta property="og:image" content="https://stust-csiesa.github.io/csiesa-showcase/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stust-csiesa.github.io/csiesa-showcase/img/og.png">
 <meta name="theme-color" content="#FBF4F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -546,6 +558,96 @@ dialog[open]{animation:pop .5s var(--q5)}
 
 .ct.xs{overflow-y:auto;scrollbar-width:none}.ct.xs::-webkit-scrollbar{display:none}
 @media (max-width:760px){.ct.xs{justify-content:flex-start!important;padding-top:72px!important}.pd-c{padding:12px 14px}.pd-c p{font-size:13px}}
+
+/* ===== r14：手機直式與各種比例 ===== */
+.scn>.ct{--dk:calc(var(--dock) / var(--z,1))}
+.ct.xs{padding-bottom:calc(var(--dk) + 56px)!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 26px,#000 60px,#000 calc(100% - var(--dk) - 46px),transparent calc(100% - var(--dk) - 6px));
+  mask-image:linear-gradient(180deg,transparent 26px,#000 60px,#000 calc(100% - var(--dk) - 46px),transparent calc(100% - var(--dk) - 6px))}
+.ct.vc{justify-content:flex-start!important;overflow-y:auto;scrollbar-width:none}.ct.vc::-webkit-scrollbar{display:none}
+.ct.vc>:first-child{margin-top:auto}.ct.vc>:last-child{margin-bottom:auto}
+@media (max-width:760px),(max-aspect-ratio:1/1){.cert{height:min(38svh,380px)}}
+@media (max-width:760px){
+  .ct.xs.vc{padding-top:72px!important}
+  #s-vals .h2{font-size:min(6.3vw,32px);white-space:nowrap;letter-spacing:.03em}
+  #s-vals .mk{width:min(54vw,300px)!important}
+  .ev-info{gap:12px;padding:18px 18px 16px}
+  .ev-info .lead{font-size:14.5px;line-height:1.75}
+  .pol{gap:6px}
+  .pd-tab{padding:9px 12px}.pd-tab b{font-size:14px}
+  .h2{font-size:clamp(30px,8.6vw,44px)}
+  /* 一年流程：直式時間軸 */
+  .stops{grid-template-columns:1fr!important;gap:2px;position:relative;padding-left:24px}
+  .stops::before{content:"";position:absolute;left:7px;top:16px;bottom:16px;width:2px;border-radius:2px;background:rgba(63,53,32,.16)}
+  .stop{position:relative;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;padding:9px 12px}
+  .stop::before{content:"";position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px rgba(63,53,32,.32);transition:background .3s,box-shadow .3s}
+  .stop[aria-current=true]::before{background:var(--acc);box-shadow:0 0 0 4px rgba(239,133,85,.24)}
+  .stop .num,.stop[aria-current=true] .num{display:inline;min-width:3.4em}
+  .stop span:not(.num){display:none;flex-basis:100%}
+  .stop[aria-current=true] span:not(.num){display:block}
+  .stop[aria-current=true]{transform:none}
+}
+@media (max-width:760px) and (max-height:700px){
+  .chap-in .lead{font-size:14px}.kpis .stat b{font-size:30px}
+  .split{gap:8px}.quote{font-size:16px;line-height:1.65}
+}
+/* 橫放的手機：工具列縮小，內容可以捲 */
+@media (max-height:480px) and (orientation:landscape){
+  #dock{width:min(calc(100vw - 24px),480px)}
+  .h2{font-size:clamp(26px,4.4vw,40px)}
+  .split{grid-template-columns:.8fr 1fr!important;grid-template-rows:none!important}
+  .cert{height:min(62svh,300px)!important}
+}
+
+/* ===== 法規：翻頁書 ===== */
+#law{width:min(1320px,100vw);height:min(960px,100svh)}
+.lw{position:relative}
+.lw-main{max-width:none!important}
+#lw-body{overflow:hidden!important;padding:0!important;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 40%,#F1E8E1,#E4D8CE)!important;margin-bottom:18px}
+@media (min-width:980px){.lw-tabs{position:absolute;top:24px;left:50%;translate:-50% 0}.lw-tabs button{padding:8px 16px}}
+.bk{flex:1;min-height:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+.bk-stage{flex:1;min-height:0;position:relative;overflow:hidden;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+.bk-stage:active{cursor:grabbing}
+.bk.zoom .bk-stage{overflow:auto;place-items:start;touch-action:auto;cursor:default;scrollbar-width:thin}.bk.zoom .bk-book{margin:14px auto}
+.bk-book{position:relative;width:calc(var(--pw)*var(--cols));height:var(--ph);margin:16px;transition:translate .8s cubic-bezier(.3,.1,.2,1);animation:bkIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bkIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.bk-book::before{content:"";position:absolute;left:4%;right:4%;bottom:-14px;height:28px;border-radius:50%;background:rgba(63,53,32,.38);filter:blur(16px);z-index:0}
+.bk-sh{position:absolute;top:0;left:calc(var(--pw)*(var(--cols) - 1));width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transform:perspective(2600px) rotateY(0deg);transition:transform .85s cubic-bezier(.36,.08,.2,1);will-change:transform}
+.bk-sh.t{transform:perspective(2600px) rotateY(-180deg)}
+.bk-sh.drag{transition:none}
+.bk-f,.bk-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdfb;overflow:hidden;box-shadow:0 0 0 1px rgba(63,53,32,.08)}
+.bk-f{border-radius:2px 5px 5px 2px}.bk-b{transform:rotateY(180deg);border-radius:5px 2px 2px 5px}
+.bk-f img,.bk-b img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none}
+.bk-f::after,.bk-b::after{content:"";position:absolute;inset:0;pointer-events:none}
+.bk-f::after{background:linear-gradient(90deg,rgba(63,53,32,.20),rgba(63,53,32,.05) 4%,rgba(63,53,32,0) 12%,rgba(255,255,255,0) 86%,rgba(255,255,255,.22))}
+.bk-b::after{background:linear-gradient(270deg,rgba(63,53,32,.20),rgba(63,53,32,.05) 4%,rgba(63,53,32,0) 12%,rgba(255,255,255,0) 86%,rgba(255,255,255,.22))}
+.bk-f::before,.bk-b::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#2a2114;opacity:var(--sh,0)}
+.bk-sh.mv .bk-f::before,.bk-sh.mv .bk-b::before{animation:bkSh .85s ease-in-out}
+@keyframes bkSh{50%{opacity:.26}}
+.bk[data-mode=single] .bk-b{display:none}
+.bk[data-mode=single] .bk-sh.t{pointer-events:none}
+.bk-blank{width:100%;height:100%;background:linear-gradient(135deg,#fffdfb,#f4ece5)}
+.bk-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px 12px}
+.bk-bar button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,250,247,.9);box-shadow:0 8px 18px -10px rgba(63,53,32,.5);transition:transform .3s var(--q5),opacity .3s}
+.bk-bar button svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk-bar button:disabled{opacity:.3;pointer-events:none}
+@media (hover:hover){.bk-bar button:hover{transform:translateY(-2px)}}
+.bk-n{min-width:104px;text-align:center;font-family:Rubik,sans-serif;font-size:13px;letter-spacing:.14em;color:var(--ink2)}
+.bk-hint{position:absolute;right:14px;bottom:10px;font-size:12px;letter-spacing:.1em;color:var(--ink2);opacity:.75;pointer-events:none;transition:opacity .5s}
+.bk.used .bk-hint{opacity:0}
+@media (max-width:760px){#lw-body{margin-bottom:10px;border-radius:14px}.bk-book{margin:10px}.bk-hint{display:none}.lw-hd h3{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.bk-sh{transition:none}.bk-book{animation:none;transition:none}.bk-sh.mv .bk-f::before,.bk-sh.mv .bk-b::before{animation:none}}
+
+/* r14b */
+.tab span{white-space:nowrap}
+#where{white-space:nowrap}
+@media (max-width:400px){.dk{gap:3px;padding:5px}.ib{width:42px}.tab{gap:3px;letter-spacing:.02em}#where{font-size:11px;letter-spacing:.04em;padding:5px 10px;gap:6px}}
+@media (max-width:1000px) and (max-aspect-ratio:1/1){.lr-docs{grid-template-columns:1fr!important;gap:10px}.lr-doc p{display:none}}
+html.land .dk{padding:3px 6px}html.land .tab,html.land .ib{height:40px}html.land .ib{width:44px}
+html.land #dock{bottom:calc(8px + var(--sa-b));gap:4px}
+html.land .hint{display:none}
+html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
+#lw-body{outline:none}
 </style>
 </head>
 <body>
@@ -739,7 +841,7 @@ dialog[open]{animation:pop .5s var(--q5)}
 </section>
 <section class="scn" id="s-rules" data-n="1" data-name="章程">
   <div class="bgx" style="background:radial-gradient(70% 60% at 10% 90%,#F7C9A8 0%,rgba(247,201,168,0) 60%),linear-gradient(160deg,#FBF4F1,#F2E4DA)"></div>
-  <div class="ct" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
+  <div class="ct xs vc" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
     <div class="kick" data-m="0,up">BY THE RULES</div>
     <h2 class="h2 sl" data-b="0">照章程走</h2>
     <p class="lead" data-m="0,up,.1">組織章程自民國 109 年成立以來修過 6 次，最近一次在 114 年 10 月的社員大會通過。每年檢討一次。</p>
@@ -761,7 +863,7 @@ dialog[open]{animation:pop .5s var(--q5)}
 
 <section class="scn" id="s-law" data-n="1" data-name="法規閱讀室">
   <div class="bgx" style="background:radial-gradient(60% 55% at 85% 15%,#F7C9A8 0%,rgba(247,201,168,0) 62%),linear-gradient(200deg,#FBF4F1,#F2E4DA)"></div>
-  <div class="ct" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
+  <div class="ct xs vc" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
     <div class="kick" data-m="0,up">LAW READING ROOM</div>
     <h2 class="h2 sl" data-b="0">法規閱讀室</h2>
     <p class="lead" data-m="0,up,.1">章程、組織法、財務辦法，三份全文都在這裡。</p>
@@ -776,7 +878,7 @@ dialog[open]{animation:pop .5s var(--q5)}
 
 <section class="scn" id="s-route" data-n="1" data-name="一年流程">
   <div class="bgx" style="background:linear-gradient(100deg,#FBF4F1 0%,#F6E3D8 55%,#F7C9A8 100%)"></div>
-  <div class="ct" style="display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1200px;margin:0 auto">
+  <div class="ct xs vc" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1200px;margin:0 auto">
     <div class="kick" data-m="0,up">ONE YEAR</div>
     <h2 class="h2 sl" data-b="0">一年怎麼運作</h2>
     <p class="lead" data-m="0,up,.1">從招募新人到交接下一屆，每一步都有對應的會議與紀錄。點任一站看細節。</p>
@@ -810,7 +912,7 @@ dialog[open]{animation:pop .5s var(--q5)}
 </section>
 <section class="scn" id="s-fin" data-n="2" data-name="帳目公開">
   <div class="bgx" style="background:radial-gradient(70% 60% at 90% 10%,#F7C9A8 0%,rgba(247,201,168,0) 60%),linear-gradient(180deg,#FBF4F1,#F3E6DE)"></div>
-  <div class="ct" style="display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
+  <div class="ct xs vc" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
     <div class="kick" data-m="0,up">OPEN BOOKS</div>
     <h2 class="h2 sl" data-b="0">帳目公開</h2>
     <div style="display:grid"><div data-x="1" style="display:flex;flex-direction:column;gap:14px;grid-area:1/1">
@@ -1063,8 +1165,10 @@ function jump(t){t=clamp(Math.round(t),0,TOTAL);if(Math.abs(t-pos)>1.5){pos=t-Ma
 
 /* ---- 版面 ---- */
 let dockH=110;
-function geo(){vw=innerWidth;vh=innerHeight;mob=vw<760||vw/vh<1.02;dockH=$("#dock").offsetHeight+18;
-  document.documentElement.style.setProperty("--z",(mob?clamp(vh/740,.78,1):clamp(Math.min(vh/860,vw/1180),.56,1)).toFixed(3));
+function geo(){vw=innerWidth;vh=innerHeight;mob=vw<760||vw/vh<1.02;dockH=$("#dock").offsetHeight+18;document.documentElement.style.setProperty("--dock",Math.max(96,dockH)+"px");
+  const land=vh<500&&vw>vh;document.documentElement.classList.toggle("land",land);
+  $$(".scn:not(.ev-scn)>.ct").forEach(c=>{if(land&&!c.dataset.scroll&&/display:\s*flex/.test(c.getAttribute("style")||"")){c.dataset.scroll="y";c.dataset.auto="1";c.classList.add("xs","vc")}else if(!land&&c.dataset.auto){delete c.dataset.scroll;delete c.dataset.auto;c.classList.remove("xs","vc")}});
+  document.documentElement.style.setProperty("--z",(land?clamp(vh/600,.62,1):mob?clamp(vh/740,.78,1):clamp(Math.min(vh/860,vw/1180),.56,1)).toFixed(3));
   SC.forEach(s=>{if(s.ev)evGeo(s)});drawBal();layYear();dirty=true;SC.forEach(s=>s.items.forEach(it=>it.last=""))}
 function evGeo(s){const e=s.ev,F=$$(".pf",s.el),nF=F.length,mi=e.main||0,ar=LAYERS[e.frames[0]].ar;
   const T=mob?62:56,B=vh-dockH,AH=B-T,info=$(".ev-info",s.el);let f0=[],f1=[],h0,h1;
@@ -1075,8 +1179,9 @@ function evGeo(s){const e=s.ev,F=$$(".pf",s.el),nF=F.length,mi=e.main||0,ar=LAYE
     F.forEach((_,j)=>{const o=j-mi-(F.length===2&&mi===0?.5:0);f1.push({cx:cx+o*h1*ar*(F.length===2?.88:.44),cy:T+AH/2+Math.abs(o)*8,s:h1/h0*(o?.84:1),r:o*7})});
     const w=Math.min(vw*.42,580);Object.assign(info.style,{left:(vw*.53)+"px",width:w+"px",top:(T+AH/2)+"px",transform:"translateY(-50%)",maxHeight:(AH-10)+"px"});
   }else{
-    h0=Math.min(AH*.97,vw*.94/ar);F.forEach((_,j)=>{const o=j-mi;f0.push({cx:vw/2+o*vw*.66,cy:T+AH/2,s:o?.82:1,r:o*8})});
-    h1=nF===2?Math.min(AH*.4,vw*.92/(1.74*ar)):Math.min(AH*.4,vw*.62/ar);F.forEach((_,j)=>{const o=j-mi-(nF===2&&mi===0?.5:0);f1.push({cx:vw/2+o*h1*ar*(nF===2?.88:.62),cy:T+h1/2+4,s:h1/h0*(o?.8:1),r:o*8})});
+    if(nF===2){h0=Math.min(AH*.485,vw*.74/ar);const w0=h0*ar,sx=Math.max(0,(vw-w0-28)/2);F.forEach((_,j)=>f0.push({cx:vw/2+(j?1:-1)*sx,cy:T+AH*(.25+.5*j),s:1,r:0}))}
+    else{h0=Math.min(AH*.97,vw*.94/ar);F.forEach((_,j)=>{const o=j-mi;f0.push({cx:vw/2+o*vw*.66,cy:T+AH/2,s:o?.82:1,r:o*8})})}
+    h1=nF===2?Math.min(AH*.3,vw*.92/(1.74*ar)):Math.min(AH*(vh<700?.34:.4),vw*.62/ar);F.forEach((_,j)=>{const o=j-mi-(nF===2&&mi===0?.5:0);f1.push({cx:vw/2+o*h1*ar*(nF===2?.88:.62),cy:T+h1/2+4,s:h1/h0*(o?.8:1),r:o*8})});
     const top=T+h1+14;Object.assign(info.style,{left:"12px",width:(vw-24)+"px",top:top+"px",transform:"none",maxHeight:(B-top-4)+"px"});
   }
   s.F=F.map((el,j)=>{const w=h0*ar,h=h0;el.style.width=w+"px";el.style.height=h+"px";el.style.left=(f0[j].cx-w/2)+"px";el.style.top=(f0[j].cy-h/2)+"px";
@@ -1351,7 +1456,7 @@ let rT=null;function routeTo(i){$$(".stop").forEach((b,k)=>b.setAttribute("aria-
 function routePlay(){clearTimeout(rT);let i=0;const st=()=>{routeTo(i);if(++i<STOPS.length)rT=setTimeout(st,520)};rT=setTimeout(st,350)}
 /* 年度時間軸（章節卡） */
 function layYear(){const y=$("#yline");$$(".ydot",y).forEach(d=>d.remove());const a=2025.67,b=2026.85,M=[2025.72,2025.77,2025.9,2025.98,2026.45,2026.46,2026.79];
-  y.insertAdjacentHTML("beforeend",EVENTS.map((e,i)=>{let x=(M[i]-a)/(b-a)*100;if(i===5)x+=4;if(i===4)x-=2;return `<button class="ydot" data-go="s-${e.k}" data-gob="1" style="left:${x.toFixed(1)}%;top:${i%2?0:58}px" aria-label="${esc(e.t)}"><span class="ph"><img src="img/${({ban:"ban2",grad:"grad2"})[e.k]||e.k}.webp" alt=""></span><span class="dt"></span><small>${esc(e.d.slice(2))}</small></button>`}).join(""))}
+  y.insertAdjacentHTML("beforeend",EVENTS.map((e,i)=>{let x=(M[i]-a)/(b-a)*100;if(i===5)x+=4;if(i===4)x-=2;if(mob||vw<1000)x=7+i*86/6;return `<button class="ydot" data-go="s-${e.k}" data-gob="1" style="left:${x.toFixed(1)}%;top:${i%2?0:58}px" aria-label="${esc(e.t)}"><span class="ph"><img src="img/${({ban:"ban2",grad:"grad2"})[e.k]||e.k}.webp" alt=""></span><span class="dt"></span><small>${esc(e.d.slice(2))}</small></button>`}).join(""))}
 /* 結餘折線 */
 function drawBal(){const box=$("#balfig"),tip=$("#baltip");if(!box)return;const W=box.clientWidth||600,H=box.clientHeight||200,L=40,R=10,T=12,B=22,lo=30000,hi=80000;
   const x=i=>L+i*(W-L-R)/(BAL.length-1),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
@@ -1488,8 +1593,41 @@ const Law=(()=>{
   let pre=0;function preload(){if(pre)return;pre=1;Object.entries(PG).forEach(([id,n])=>{for(let i=1;i<=n;i++){const im=new Image();im.decoding="async";im.src=`img/law/${id}_${i}.webp`}})}
   setTimeout(()=>("requestIdleCallback" in window?requestIdleCallback(preload,{timeout:6000}):preload()),7000);
   document.addEventListener("pointerover",e=>{if(e.target.closest&&e.target.closest("[data-law],#s-law"))preload()},{passive:true});
-  function paper(){const D=DOCS[cur],n=PG[D.id]||0;if(!n||shownDoc===D.id)return;shownDoc=D.id;
-    $("#lw-body").innerHTML=`<div class="lw-paper">${Array.from({length:n},(_,i)=>`<figure class="lw-sheet" style="--k:${i}"><img src="img/law/${D.id}_${i+1}.webp" alt="${esc(D.t)} 第 ${i+1} 頁" loading="${i<3?"eager":"lazy"}" decoding="async" width="1400" height="1980"><figcaption>${i+1} / ${n}</figcaption></figure>`).join("")}</div>`}
+  /* 翻頁書：寬螢幕是左右對開，窄螢幕一次一頁；可點、可拖、可用方向鍵與滾輪 */
+  const Bk={el:null,n:0,S:0,cur:0,spread:false,zoom:false,sh:[]};
+  const pgImg=(id,i,n)=>i<=n?`<img src="img/law/${id}_${i}.webp" alt="第 ${i} 頁" decoding="async" draggable="false">`:`<div class="bk-blank"></div>`;
+  function paper(force){const D=DOCS[cur],n=PG[D.id]||0,body=$("#lw-body");if(!n)return;if(shownDoc===D.id&&!force&&$(".bk",body))return;shownDoc=D.id;
+    const st0=body.clientWidth,sh0=body.clientHeight-62;Bk.spread=st0>=720&&st0/sh0>=1.12;Bk.n=n;Bk.S=Bk.spread?Math.ceil(n/2):n;Bk.cur=0;Bk.zoom=false;
+    body.innerHTML=`<div class="bk" data-mode="${Bk.spread?"spread":"single"}"><div class="bk-stage"><div class="bk-book" style="--cols:${Bk.spread?2:1}">${Array.from({length:Bk.S},(_,i)=>Bk.spread
+      ?`<div class="bk-sh"><div class="bk-f">${pgImg(D.id,2*i+1,n)}</div><div class="bk-b">${pgImg(D.id,2*i+2,n)}</div></div>`
+      :`<div class="bk-sh"><div class="bk-f">${pgImg(D.id,i+1,n)}</div></div>`).join("")}</div><span class="bk-hint">拖曳頁角或按 ← → 翻頁</span></div>
+      <div class="bk-bar"><button type="button" data-bk="-1" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="bk-n" aria-live="polite"></span><button type="button" data-bk="1" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-bk="z" aria-label="放大或縮小"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg></button></div></div>`;
+    Bk.el=$(".bk",body);Bk.sh=$$(".bk-sh",Bk.el);bkSize();bkPut()}
+  function bkSize(){if(!Bk.el)return;const st=$(".bk-stage",Bk.el),W=st.clientWidth-(Bk.zoom?28:32),H=st.clientHeight-(Bk.zoom?28:44),ar=1400/1980,c=Bk.spread?2:1;
+    let ph=Math.min(H,W/c/ar);if(Bk.zoom)ph=Bk.spread?ph*1.7:Math.max(ph*2.1,Math.min(1100,W*2.1/ar));const bk=$(".bk-book",Bk.el);bk.style.setProperty("--ph",ph.toFixed(1)+"px");bk.style.setProperty("--pw",(ph*ar).toFixed(1)+"px")}
+  function bkPut(){const {S,cur:c,spread,n}=Bk;Bk.sh.forEach((el,i)=>{const t=i<c;el.classList.toggle("t",t);if(!el.classList.contains("mv"))el.style.zIndex=t?i+1:S-i});
+    const bk=$(".bk-book",Bk.el);bk.style.translate=spread?(c===0?"-25% 0":(c===S&&n%2===0?"25% 0":"0 0")):"0 0";
+    const a=spread?(c===0?1:2*c):c+1,b=spread?Math.min(n,2*c+1):c+1;$(".bk-n",Bk.el).textContent=(spread&&c>0&&b>a?`${a}–${b}`:`${spread&&c===S&&n%2===0?n:a}`)+` / ${n}`;
+    const max=spread?S:S-1;$('[data-bk="-1"]',Bk.el).disabled=c<=0;$('[data-bk="1"]',Bk.el).disabled=c>=max}
+  function bkTurn(d,quiet){if(!Bk.el)return false;const max=Bk.spread?Bk.S:Bk.S-1,to=Bk.cur+d;if(to<0||to>max)return false;
+    const el=Bk.sh[d>0?Bk.cur:to];el.classList.remove("drag");el.style.transform="";el.style.removeProperty("--sh");el.classList.remove("mv");void el.offsetWidth;el.classList.add("mv");el.style.zIndex=Bk.S+10;
+    clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove("mv");bkPut()},RM?0:880);Bk.cur=to;bkPut();Bk.el.classList.add("used");if(!quiet)Sfx.play("tab");return true}
+  function bkZoom(){Bk.zoom=!Bk.zoom;Bk.el.classList.toggle("zoom",Bk.zoom);bkSize();const st=$(".bk-stage",Bk.el);if(Bk.zoom){st.scrollTop=0;st.scrollLeft=(st.scrollWidth-st.clientWidth)/2}Bk.el.classList.add("used")}
+  (()=>{const body=$("#lw-body");let dn=null,wl=0;
+    body.addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;if(b.dataset.bk==="z")bkZoom();else bkTurn(+b.dataset.bk)});
+    body.addEventListener("pointerdown",e=>{if(!Bk.el||Bk.zoom||!e.target.closest(".bk-stage")||e.button>0)return;dn={x:e.clientX,y:e.clientY,t:performance.now(),el:null,d:0,p:0,id:e.pointerId}});
+    addEventListener("pointermove",e=>{if(!dn||e.pointerId!==dn.id)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;
+      if(!dn.el){if(Math.hypot(dx,dy)<8)return;if(Math.abs(dy)>Math.abs(dx)*1.2){dn=null;return}
+        const d=dx<0?1:-1,max=Bk.spread?Bk.S:Bk.S-1,to=Bk.cur+d;if(to<0||to>max){dn=null;return}dn.d=d;dn.el=Bk.sh[d>0?Bk.cur:to];dn.el.classList.add("drag");dn.el.style.zIndex=Bk.S+10}
+      const pw=dn.el.offsetWidth,p=clamp(Math.abs(dx)/(pw*(Bk.spread?1.5:.9)));dn.p=p;const ang=dn.d>0?-180*p:-180+180*p;
+      dn.el.style.transform=`perspective(2600px) rotateY(${ang.toFixed(1)}deg)`;dn.el.style.setProperty("--sh",(Math.sin(p*Math.PI)*.26).toFixed(3))},{passive:true});
+    const up=e=>{if(!dn)return;const q=dn;dn=null;if(!q.el){if(e.type==="pointerup"&&Bk.el&&!Bk.zoom&&e.target.closest&&e.target.closest(".bk-sh")&&performance.now()-q.t<350){const r=$(".bk-book",Bk.el).getBoundingClientRect();bkTurn(e.clientX>r.left+r.width/2?1:-1)}return}
+      const fast=performance.now()-q.t<260&&q.p>.06;q.el.classList.remove("drag");void q.el.offsetWidth;q.el.style.transform="";q.el.style.removeProperty("--sh");
+      if(q.p>.28||fast){Bk.cur+=q.d;Bk.el.classList.add("used");Sfx.play("tab")}q.el.classList.add("mv");clearTimeout(q.el._t);q.el._t=setTimeout(()=>{q.el.classList.remove("mv");bkPut()},RM?0:880);bkPut()};
+    addEventListener("pointerup",up);addEventListener("pointercancel",up);
+    body.addEventListener("wheel",e=>{if(!Bk.el||Bk.zoom)return;e.preventDefault();const now=performance.now(),v=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(now-wl<520||Math.abs(v)<12)return;wl=now;bkTurn(v>0?1:-1)},{passive:false});
+    d.addEventListener("keydown",e=>{if(!Bk.el||e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="PageDown"||e.key===" "){e.preventDefault();bkTurn(1)}else if(e.key==="ArrowLeft"||e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();bkTurn(-1)}});
+    let rz=0;addEventListener("resize",()=>{if(!d.open||!Bk.el)return;clearTimeout(rz);rz=setTimeout(()=>{const st0=body.clientWidth,sh0=body.clientHeight-62,sp=st0>=720&&st0/sh0>=1.12;if(sp!==Bk.spread){const pg=Bk.spread?Math.max(1,2*Bk.cur):Bk.cur+1;paper(true);const c=Bk.spread?Math.floor(pg/2):pg-1;Bk.cur=Math.min(c,Bk.spread?Bk.S:Bk.S-1);bkPut()}else bkSize()},160)})})();
   const cn=n=>{if(n<=10)return n===10?"十":NUM[n-1];const t=Math.floor(n/10),u=n%10;return (t>1?NUM[t-1]:"")+"十"+(u?NUM[u-1]:"")};
   const arts=di=>DOCS[di].ch.flatMap(c=>c.a);
   const hl=s=>{s=esc(s);if(rx)s=s.replace(rx,m=>`<mark>${m}</mark>`);
@@ -1500,8 +1638,8 @@ const Law=(()=>{
     $$("#law .lw-tabs button").forEach((b,i)=>{b.setAttribute("aria-selected",i===cur);const n=rx?arts(i).filter(a=>{rx.lastIndex=0;return hit(a)}).length:arts(i).length;$("small",b).textContent=rx?`${n} 條符合`:`${PG[DOCS[i].id]} 頁`});
     $("#lw-sum").innerHTML=`<p>${esc(D.s)}</p><ol class="lw-hist">${D.hist.map((h,i)=>`<li class="${i===D.hist.length-1?"now":""}" style="--k:${i}"><b class="num">${h[0]}</b><span>${esc(h[1])}</span></li>`).join("")}</ol>`;
     let total=0;
-    $("#lw-body").innerHTML=D.ch.map((c,ci)=>{const as=c.a.filter(a=>{if(rx)rx.lastIndex=0;return hit(a)});total+=as.length;if(!as.length)return "";
-      return `<section class="lw-ch" id="lw-c${ci}">${c.t?`<h4>${esc(c.t)}</h4>`:""}${as.map((a,k)=>`<article class="lw-art" id="lw-${D.id}-${a.n}" style="--k:${Math.min(k,8)}"><div class="lw-no"><span>第</span><b>${esc(a.c)}</b><span>條</span></div><div class="lw-tx">${a.lead?`<p>${hl(a.lead)}</p>`:""}${a.it.length?`<ol>${a.it.map((x,i)=>`<li><i>${cn(i+1)}</i><span>${hl(x)}</span></li>`).join("")}</ol>`:""}${a.tail?`<p>${hl(a.tail)}</p>`:""}</div></article>`).join("")}</section>`}).join("")||`<div class="lw-empty">這部法規裡沒有「${esc(q)}」。試試看上面其他法規，或換個關鍵字。</div>`;
+    void D.ch.map((c,ci)=>{const as=c.a.filter(a=>{if(rx)rx.lastIndex=0;return hit(a)});total+=as.length;if(!as.length)return "";
+      return `<section class="lw-ch" id="lw-c${ci}">${c.t?`<h4>${esc(c.t)}</h4>`:""}${as.map((a,k)=>`<article class="lw-art" id="lw-${D.id}-${a.n}" style="--k:${Math.min(k,8)}"><div class="lw-no"><span>第</span><b>${esc(a.c)}</b><span>條</span></div><div class="lw-tx">${a.lead?`<p>${hl(a.lead)}</p>`:""}${a.it.length?`<ol>${a.it.map((x,i)=>`<li><i>${cn(i+1)}</i><span>${hl(x)}</span></li>`).join("")}</ol>`:""}${a.tail?`<p>${hl(a.tail)}</p>`:""}</div></article>`).join("")}</section>`}).join("");
     $("#lw-toc").innerHTML=D.ch.length>1?D.ch.map((c,ci)=>`<button data-c="${ci}">${esc(c.t)}</button>`).join(""):`<button data-c="0">全文 ${arts(cur).length} 條</button>`;
     $("#lw-count").textContent=rx?`找到 ${total} 條`:"";
     $$("#lw-topics button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===q));paper()}
@@ -1509,7 +1647,7 @@ const Law=(()=>{
     const el=$(`#lw-${docId}-${typeof c==="number"?c:(()=>{let v=0,t=0;for(const ch of c){if(ch==="十")t=(v||1)*10,v=0;else v=NUM.indexOf(ch)+1}return t+v})()}`);
     if(el){el.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
   function open(docId,art){$$("#law img[data-src]").forEach(i=>i.src||(i.src=i.dataset.src));if(!d.open){d.showModal();Sfx.play("open")}
-    const i=Math.max(0,DOCS.findIndex(x=>x.id===docId));if(i!==cur||!$("#lw-body").children.length){cur=i;render()}
+    const i=Math.max(0,DOCS.findIndex(x=>x.id===docId));cur=i;shownDoc=null;render();
     $("#lw-body").scrollTop=0;if(art)setTimeout(()=>go(DOCS[cur].id,art),RM?0:260)}
   $("#lw-topics").innerHTML=TOPICS.map(t=>`<button data-q="${t[1]}">${t[0]}</button>`).join("");
   d.addEventListener("click",e=>{const t=e.target;
@@ -1519,7 +1657,7 @@ const Law=(()=>{
     const tc=t.closest("#lw-toc button");if(tc){const s=$("#lw-c"+tc.dataset.c);if(s)s.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
     const x=t.closest(".xref");if(x){e.preventDefault();go(x.dataset.doc,x.dataset.art);Sfx.play("tab");return}});
   $("#lw-q").addEventListener("input",e=>{const v=e.target.value.trim();const tp=TOPICS.find(t=>t[0]===v);q=tp?tp[1]:v;render();$("#lw-body").scrollTop=0});
-  $("#lw-body").addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
+  $("#lw-body").addEventListener("wheel",e=>e.stopPropagation(),{passive:true});d.addEventListener("close",()=>{shownDoc=null});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-law]");if(!b)return;e.preventDefault();const [doc,art]=b.dataset.law.split(":");open(doc,art?+art:0)});
   const PDF={"charter": "1NzT8UbKr8mr4qO3fIlHpWPJU1OgOsA9t", "org": "1lsfPdgXdVrfeM6mx91moycgKyjbzmGYx", "fin": "1RiiLjlSqmuLUwQ3TR3Sk6Sw54T39Ep9y"},pdf=id=>`https://drive.google.com/file/d/${PDF[id]}/view`;
   function openQ(v){v=(v||"").trim();open(DOCS[0].id,0);const tp=TOPICS.find(t=>t[0]===v||t[1]===v);q=tp?tp[1]:v;$("#lw-q").value=tp?tp[0]:v;render();
@@ -1533,7 +1671,7 @@ const Law=(()=>{
   const hd=$("#lw-src");if(hd)hd.addEventListener("click",e=>{e.preventDefault();window.open(pdf(DOCS[cur].id),"_blank","noopener")});
   return {open,go,openQ}})();
 
-window.__go=b=>{pos=target=clamp(b,0,TOTAL);vel=0;dirty=true};
+window.__sc=()=>SC.map(s=>[s.el.id,s.start,s.n]);window.__go=b=>{pos=target=clamp(b,0,TOTAL);vel=0;dirty=true};
 }
 
 </script>
