@@ -745,7 +745,7 @@ dialog[open]{animation:pop .5s var(--q5)}
     <p class="lead" data-m="0,up,.1">組織章程自民國 109 年成立以來修過 6 次，最近一次在 114 年 10 月的社員大會通過。每年檢討一次。</p>
     <div data-m="0,up,.12"><button class="btn lawbtn" data-law="charter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg><span>翻閱完整法規：章程、組織法、財務辦法</span></button></div>
     <div class="rules">
-      <div class="rule card" role="button" tabindex="0" data-law="charter:13" title="看章程第 13 條" data-m="0,up,.15"><b><span class="num">≥1</span><small> 次</small></b><span>每學期至少召開一次社員大會</span></div>
+      <div class="rule card" role="button" tabindex="0" data-law="charter:13" title="看章程第 13 條" data-m="0,up,.15"><b><span class="num">≧1</span><small> 次</small></b><span>每學期至少召開一次社員大會</span></div>
       <div class="rule card" role="button" tabindex="0" data-law="charter:14" title="看章程第 14 條" data-m="0,up,.22"><b class="num">3/4</b><span>社員大會需全體社員四分之三以上出席</span></div>
       <div class="rule card" role="button" tabindex="0" data-law="charter:14" title="看章程第 14 條" data-m="0,up,.29"><b class="num">2/3</b><span>重大決議需出席社員三分之二以上同意</span></div>
       <div class="rule card" role="button" tabindex="0" data-law="charter:28" title="看章程第 28 條" data-m="0,up,.36"><b>無記名</b><span>會長由社員平等、直接、無記名投票選出</span></div>
@@ -1007,9 +1007,9 @@ $$("[data-lb*='_full.webp']").forEach(b=>{if(!/el\d_full/.test(b.dataset.lb)){co
  $("#vgrid").innerHTML=VALUES.map((x,i)=>`<button class="val card" data-m="0,up,${(.12+i*.07).toFixed(2)}" data-v="${i}" aria-pressed="false"><svg class="mk" viewBox="86 1235.4 90.5 46.3" aria-hidden="true"><use href="#mkp" fill="#3F3520" opacity=".12"/><use href="#mks${i}"/></svg><b>${x[0]}</b><span>${x[1]}</span></button>`).join("");
  const C=["#3F3520","#EF8555","#F4A468","#8A7F6C"],D=[[-40,18,-24],[-14,40,16],[14,-40,-16],[40,-18,24]];
  $("#mix").innerHTML=`<defs>${CL.map((_,i)=>maskSVG("xm"+i,i,"mxp")).join("")}</defs><use href="#mkp" fill="#3F3520" opacity=".08"/>`+CL.map((_,i)=>`<use href="#mks${i}" mask="url(#xm${i})"/>`).join("");$$("#mix .mxp").forEach((p,i)=>p.style.setProperty("--dl",(.2+i*.3).toFixed(2)+"s"));
- const dCard=(d,i,dl)=>`<button class="dept card" data-dept="${i}" data-m="0,up,${dl.toFixed(2)}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${DICON[d.n].map((p,k)=>`<path pathLength="1" style="--k:${k}" d="${p}"/>`).join("")}</svg></span><b>${esc(d.n)}</b><small>${esc(d.s.join("・"))}</small></button>`;
+ const dCard=(d,i,dl)=>`<button class="dept card" data-dept="${i}" data-m="0,up,${dl.toFixed(2)}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${DICON[d.n].map((p,k)=>`<path pathLength="1" style="--k:${k}" d="${p}"/>`).join("")}</svg></span><b>${esc(d.n)}</b><small>${esc(d.s.join("‧"))}</small></button>`;
  $("#oleg").innerHTML=dCard(DEPTS[1],1,.5);
- $("#orow").innerHTML=DEPTS.slice(2).map((d,i)=>`<button class="dept card" data-dept="${i+2}" data-m="0,up,${(.4+i*.06).toFixed(2)}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${DICON[d.n].map((p,k)=>`<path pathLength="1" style="--k:${k}" d="${p}"/>`).join("")}</svg></span><b>${esc(d.n)}</b><small>${esc(d.s.join("・"))}</small></button>`).join("");
+ $("#orow").innerHTML=DEPTS.slice(2).map((d,i)=>`<button class="dept card" data-dept="${i+2}" data-m="0,up,${(.4+i*.06).toFixed(2)}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${DICON[d.n].map((p,k)=>`<path pathLength="1" style="--k:${k}" d="${p}"/>`).join("")}</svg></span><b>${esc(d.n)}</b><small>${esc(d.s.join("‧"))}</small></button>`).join("");
  $("#stops").innerHTML=STOPS.map((s,i)=>`<button class="stop" data-stop="${i}"><span class="num">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span></button>`).join("");
  $("#stories").innerHTML=[1,2,3,4,5].map(i=>`<button data-lb="img/s64_${i}.webp" data-cap="公共議題限動 第 ${i} 張"><img data-src="img/s64_${i}.webp" alt="公共議題限動 第 ${i} 張"></button>`).join("");
  const fan=(el,items)=>{el.innerHTML=items.map((x,i)=>`<button data-card="${i}" aria-label="${esc(x[1])}，點一下換下一張"><img data-src="img/${x[0]}.webp" alt="${esc(x[1])}"></button>`).join("");el._k=0;layFan(el)};
@@ -1220,7 +1220,7 @@ function ui(P){const f=(P/TOTAL*100).toFixed(2)+"%";knob.style.left=f;
   const s=sceneAt(Math.round(P));
   if(s.i!==curScene){const prev=curScene;curScene=s.i;if(prev>=0)Sfx.play("whoosh");
     $("#where").classList.toggle("on",s.i>0);$("#wh-c").textContent={ev:"活動",cu:"文化",sy:"制度"}[s.chap]||"";
-    $("#wh-n").textContent=s.ev&&s.ev.k!=="el"?`${EVENTS.indexOf(s.ev)+1}/7`:"";if(s.chap&&!s.el.classList.contains("chap"))$("#wh-c").textContent+="・"+s.name;
+    $("#wh-n").textContent=s.ev&&s.ev.k!=="el"?`${EVENTS.indexOf(s.ev)+1}/7`:"";if(s.chap&&!s.el.classList.contains("chap"))$("#wh-c").textContent+="‧"+s.name;
     document.body.classList.toggle("dark-top",s.dark);document.body.classList.toggle("white-top",s.el.id==="s-el");document.body.classList.toggle("dark-dock",s.dark);
     $$("#evgrid button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===s.el.id))}
   if(s.chap!==curChap){curChap=s.chap;setTab(s.chap)}
@@ -1525,7 +1525,7 @@ const Law=(()=>{
   function openQ(v){v=(v||"").trim();open(DOCS[0].id,0);const tp=TOPICS.find(t=>t[0]===v||t[1]===v);q=tp?tp[1]:v;$("#lw-q").value=tp?tp[0]:v;render();
     if(q&&!$("#lw-body .lw-art")){const j=DOCS.findIndex((_,i)=>arts(i).some(a=>{rx.lastIndex=0;return hit(a)}));if(j>=0){cur=j;render()}}$("#lw-body").scrollTop=0}
   $("#lr-topics").innerHTML=TOPICS.map(t=>`<button type="button" data-lq="${t[0]}">${t[0]}</button>`).join("");
-  $("#lr-docs").innerHTML=DOCS.map(D=>`<div class="lr-doc card"><button type="button" class="lr-pv" data-law="${D.id}" aria-label="預覽${esc(D.t)}"><img src="img/law/t_${D.id}_2.webp" alt="" loading="lazy" width="240" height="339"><img src="img/law/t_${D.id}_1.webp" alt="" loading="lazy" width="240" height="339"></button><span class="k">${esc(D.hist[D.hist.length-1][0])} 現行・${arts(DOCS.indexOf(D)).length} 條</span><h3>${esc(D.t)}</h3><p>${esc(D.s)}</p><div class="m"><button type="button" data-law="${D.id}">線上閱讀</button><a href="${pdf(D.id)}" target="_blank" rel="noopener">原始 PDF ↗</a></div></div>`).join("");
+  $("#lr-docs").innerHTML=DOCS.map(D=>`<div class="lr-doc card"><button type="button" class="lr-pv" data-law="${D.id}" aria-label="預覽${esc(D.t)}"><img src="img/law/t_${D.id}_2.webp" alt="" loading="lazy" width="240" height="339"><img src="img/law/t_${D.id}_1.webp" alt="" loading="lazy" width="240" height="339"></button><span class="k">${esc(D.hist[D.hist.length-1][0])} 現行‧${arts(DOCS.indexOf(D)).length} 條</span><h3>${esc(D.t)}</h3><p>${esc(D.s)}</p><div class="m"><button type="button" data-law="${D.id}">線上閱讀</button><a href="${pdf(D.id)}" target="_blank" rel="noopener">原始 PDF ↗</a></div></div>`).join("");
   $("#lr-topics").addEventListener("click",e=>{const b=e.target.closest("[data-lq]");if(b)openQ(b.dataset.lq)});
   $("#lr-form").addEventListener("submit",e=>{e.preventDefault();openQ($("#lr-q").value)});
   $("#lr-q").addEventListener("keydown",e=>e.stopPropagation());
