@@ -744,6 +744,65 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
 .split{gap:calc(4vw / max(var(--z,1),1))}
 .split>.txt .h2{font-size:clamp(34px,4.6vw,68px)}
 @media (min-width:761px){.stop b{font-size:16px;white-space:nowrap}}
+
+/* r17：成段文字改成有層次的版面 */
+.gv-h{margin-bottom:0}
+.gv-h2{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips span{font-size:13px;line-height:1;padding:7px 12px;border-radius:999px;background:rgba(63,53,32,.07);color:var(--ink);white-space:nowrap}
+.chips.k span{background:var(--ink);color:var(--cream);font-weight:700;letter-spacing:.04em}
+.chips em{font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--ink2);margin-right:4px}
+.gs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:.8fr 1.25fr 1.15fr;gap:clamp(20px,3vw,44px);align-items:start}
+.gs li{display:flex;flex-direction:column;gap:9px;min-width:0}
+.gs time,.gm-c time{font-family:Rubik,sans-serif;font-weight:500;font-size:14px;letter-spacing:.1em;color:var(--acc)}
+.gs b{font-weight:100;font-size:28px;line-height:1.25;letter-spacing:.05em;text-wrap:balance}
+.gs p{margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.gs-d{margin:0;display:flex;flex-direction:column;gap:5px}
+.gs-d div{display:flex;gap:12px;align-items:baseline}
+.gs-d dt{font-size:13px;color:var(--ink2);min-width:5.6em}.gs-d dd{margin:0;font-size:15px;font-weight:700}
+.gm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:12px;align-items:stretch}
+.gm{display:contents}
+.gm-c{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.gm-c ul,.pd-c ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.gm-c li,.pd-c li{position:relative;padding-left:15px;font-size:14px;line-height:1.6;color:var(--ink);text-wrap:pretty;word-break:auto-phrase}
+.gm-c li::before,.pd-c li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:rgba(63,53,32,.28)}
+.pd-c:nth-child(4) li::before{background:var(--acc)}
+/* 移交清冊：淺橘底，大數字 */
+.gx{padding:18px 22px 20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(150deg,#FCE5D6,#F9D3BD);box-shadow:0 24px 60px -28px rgba(239,133,85,.55),inset 0 0 0 1px rgba(255,255,255,.55)}
+.gx-n{display:flex;align-items:baseline;gap:6px;line-height:1}
+.gx-n b{font-family:Rubik,sans-serif;font-weight:300;font-size:60px;letter-spacing:-.02em;color:var(--acc)}
+.gx-n span{font-weight:100;font-size:26px}
+.gx strong{font-size:16px;font-weight:800;letter-spacing:.04em}
+.gx .chips span{background:rgba(255,255,255,.62)}
+.gx p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+/* 文化、聲音頁的短句 */
+.tags em{font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--ink2);align-self:center;margin-right:2px}
+.tri{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.tri li{font-weight:100;font-size:clamp(24px,2.5vw,34px);line-height:1.35;letter-spacing:.06em}
+.note{margin:0;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+.sub2 .card{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px}
+.sub2 small{font-size:12px;letter-spacing:.1em;color:var(--acc);font-weight:700}
+.sub2 b{font-weight:100;font-size:24px;letter-spacing:.05em;white-space:nowrap}
+@media (max-width:900px){
+  .gs{grid-template-columns:1fr;gap:20px}
+  .gs b{font-size:26px}
+  .gm-row{grid-template-columns:1fr;gap:12px}
+  .gm{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 18px;scroll-padding-left:var(--gut)}
+  .gm::-webkit-scrollbar{display:none}
+  .gm-c{flex:0 0 78%;scroll-snap-align:start}
+  .gx{margin-top:-10px}
+  .sub2 b{font-size:21px}
+}
+@media (max-width:760px){
+  .ct.xs{-webkit-mask-image:linear-gradient(180deg,transparent 50px,#000 70px,#000 calc(100% - var(--dk) - 46px),transparent calc(100% - var(--dk) - 6px));
+    mask-image:linear-gradient(180deg,transparent 50px,#000 70px,#000 calc(100% - var(--dk) - 46px),transparent calc(100% - var(--dk) - 6px))}
+}
+.chips em{flex-basis:100%;margin:2px 0 -1px}
+.chips span{padding:7px 11px}
+.gs{grid-template-columns:.75fr 1.4fr 1.1fr}
+@media (max-width:900px){.gs{grid-template-columns:1fr}}
+@media (max-width:760px){.tags em{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -787,7 +846,7 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
   <div class="ct xs" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1180px;margin:0 auto">
     <h2 class="h2 sl" data-b="0">辦完，再改一次</h2>
     <p class="lead" data-m="0,up,.1">每場活動結束都寫成果報告和檢討，下一場照著改。以下四場摘自原始成果冊。</p>
-    <div class="pd card" data-m="0,up,.18"><div class="pd-tabs" role="tablist" aria-label="選一場活動"><button class="pd-tab" role="tab" data-pd="0" aria-selected="true"><b>職涯講座</b><small>115.06.03</small></button><button class="pd-tab" role="tab" data-pd="1" aria-selected="false"><b>香蕉週</b><small>115.06.17</small></button><button class="pd-tab" role="tab" data-pd="2" aria-selected="false"><b>冬日交換所</b><small>114.12.24</small></button><button class="pd-tab" role="tab" data-pd="3" aria-selected="false"><b>月老請上班（協辦）</b><small>114.09.24–10.03</small></button></div><div class="pd-pane" role="tabpanel" data-pd="0"><div class="pd-meta"><span>115.06.03　L003</span><div class="stats"><div class="stat"><b>31</b><span>人參加</span></div><div class="stat"><b>15</b><span>元，全部經費</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><p>目標 50 人、滿意度 4.5 分以上、QA 提問 5 次以上，幫同學比較升學、公職和就業。</p></div><div class="pd-c"><i>D</i><em>執行</em><p>只花 15 元印刷費；31 人參加，QA 互動超過 5 次。</p></div><div class="pd-c"><i>C</i><em>檢核</em><p>中午場次壓縮到下午的課；地下室收訊差、麥克風沒電池；工作人員不清楚各自分工。</p></div><div class="pd-c"><i>A</i><em>改善</em><p>改到下午空堂或晚上；場勘時先測收訊、備好電池；活動前和工作人員講清楚分工。</p></div></div></div><div class="pd-pane" role="tabpanel" data-pd="1" hidden><div class="pd-meta"><span>115.06.17　天圓地方西側</span><div class="stats"><div class="stat"><b>52</b><span>位師生參加</span></div><div class="stat"><b>8</b><span>位工作人員</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><p>現做香蕉牛奶和煎餅，搭配闖關小遊戲，事前先試做把關品質。</p></div><div class="pd-c"><i>D</i><em>執行</em><p>從早上九點擺到下午四點半；52 位師生參加。</p></div><div class="pd-c"><i>C</i><em>檢核</em><p>人多時排隊擁擠；備料節奏太趕；遊戲和獎品還能更多元。</p></div><div class="pd-c"><i>A</i><em>改善</em><p>事先規劃排隊動線並安排引導；提前估算材料與杯數；加入更多遊戲和獎品。</p></div></div></div><div class="pd-pane" role="tabpanel" data-pd="2" hidden><div class="pd-meta"><span>114.12.24　圖書館自主學習區</span><div class="stats"><div class="stat"><b>11</b><span>人參加</span></div><div class="stat"><b>100%</b><span>非常滿意</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><p>聖誕夜辦一場無壓力的交換禮物，讓不同年級在期末前認識彼此。</p></div><div class="pd-c"><i>D</i><em>執行</em><p>8 位工作人員、11 位參加者；小規模反而聊得更深，到場的人全數非常滿意。</p></div><div class="pd-c"><i>C</i><em>檢核</em><p>只靠 IG 宣傳，報名偏少；餐點沒照人數訂，剩太多；麥克風沒電、流程沒先跟工作人員說。</p></div><div class="pd-c"><i>A</i><em>改善</em><p>實體海報、傳單一起宣傳；確認人數再訂餐；開行前會；器材組活動前先檢查設備。</p></div></div></div><div class="pd-pane" role="tabpanel" data-pd="3" hidden><div class="pd-meta"><span>114.09.24–10.03　圖書館一樓大廳</span><div class="stats"><div class="stat"><b>2,177</b><span>人次參與</span></div><div class="stat"><b>10</b><span>天展期</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><p>和學生會、宮廟、陣頭一起辦愛情展，與社團博覽會同步，擴大曝光。</p></div><div class="pd-c"><i>D</i><em>執行</em><p>十天展期 2,177 人次；人潮多時現場即時分流。</p></div><div class="pd-c"><i>C</i><em>檢核</em><p>展區設計太晚和行銷討論，大圖輸出被壓縮；路權申請太晚；人員分配不明確；陣頭參拜順序沒先排。</p></div><div class="pd-c"><i>A</i><em>改善</em><p>所有期程往前排；政府流程至少提前兩個月送件；第一次召集就講清楚分工；三方事先對齊當天流程。</p></div></div></div></div>
+    <div class="pd card" data-m="0,up,.18"><div class="pd-tabs" role="tablist" aria-label="選一場活動"><button class="pd-tab" role="tab" data-pd="0" aria-selected="true"><b>職涯講座</b><small>115.06.03</small></button><button class="pd-tab" role="tab" data-pd="1" aria-selected="false"><b>香蕉週</b><small>115.06.17</small></button><button class="pd-tab" role="tab" data-pd="2" aria-selected="false"><b>冬日交換所</b><small>114.12.24</small></button><button class="pd-tab" role="tab" data-pd="3" aria-selected="false"><b>月老請上班（協辦）</b><small>114.09.24–10.03</small></button></div><div class="pd-pane" role="tabpanel" data-pd="0"><div class="pd-meta"><span>115.06.03　L003</span><div class="stats"><div class="stat"><b>31</b><span>人參加</span></div><div class="stat"><b>15</b><span>元，全部經費</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><ul><li>目標 50 人、滿意度 4.5 分以上、QA 提問 5 次以上，幫同學比較升學、公職和就業</li></ul></div><div class="pd-c"><i>D</i><em>執行</em><ul><li>只花 15 元印刷費</li><li>31 人參加，QA 互動超過 5 次</li></ul></div><div class="pd-c"><i>C</i><em>檢核</em><ul><li>中午場次壓縮到下午的課</li><li>地下室收訊差、麥克風沒電池</li><li>工作人員不清楚各自分工</li></ul></div><div class="pd-c"><i>A</i><em>改善</em><ul><li>改到下午空堂或晚上</li><li>場勘時先測收訊、備好電池</li><li>活動前和工作人員講清楚分工</li></ul></div></div></div><div class="pd-pane" role="tabpanel" data-pd="1" hidden><div class="pd-meta"><span>115.06.17　天圓地方西側</span><div class="stats"><div class="stat"><b>52</b><span>位師生參加</span></div><div class="stat"><b>8</b><span>位工作人員</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><ul><li>現做香蕉牛奶和煎餅，搭配闖關小遊戲，事前先試做把關品質</li></ul></div><div class="pd-c"><i>D</i><em>執行</em><ul><li>從早上九點擺到下午四點半</li><li>52 位師生參加</li></ul></div><div class="pd-c"><i>C</i><em>檢核</em><ul><li>人多時排隊擁擠</li><li>備料節奏太趕</li><li>遊戲和獎品還能更多元</li></ul></div><div class="pd-c"><i>A</i><em>改善</em><ul><li>事先規劃排隊動線並安排引導</li><li>提前估算材料與杯數</li><li>加入更多遊戲和獎品</li></ul></div></div></div><div class="pd-pane" role="tabpanel" data-pd="2" hidden><div class="pd-meta"><span>114.12.24　圖書館自主學習區</span><div class="stats"><div class="stat"><b>11</b><span>人參加</span></div><div class="stat"><b>100%</b><span>非常滿意</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><ul><li>聖誕夜辦一場無壓力的交換禮物，讓不同年級在期末前認識彼此</li></ul></div><div class="pd-c"><i>D</i><em>執行</em><ul><li>8 位工作人員、11 位參加者</li><li>小規模反而聊得更深，到場的人全數非常滿意</li></ul></div><div class="pd-c"><i>C</i><em>檢核</em><ul><li>只靠 IG 宣傳，報名偏少</li><li>餐點沒照人數訂，剩太多</li><li>麥克風沒電、流程沒先跟工作人員說</li></ul></div><div class="pd-c"><i>A</i><em>改善</em><ul><li>實體海報、傳單一起宣傳</li><li>確認人數再訂餐</li><li>開行前會</li><li>器材組活動前先檢查設備</li></ul></div></div></div><div class="pd-pane" role="tabpanel" data-pd="3" hidden><div class="pd-meta"><span>114.09.24–10.03　圖書館一樓大廳</span><div class="stats"><div class="stat"><b>2,177</b><span>人次參與</span></div><div class="stat"><b>10</b><span>天展期</span></div></div></div><div class="pd-grid"><div class="pd-c"><i>P</i><em>規劃</em><ul><li>和學生會、宮廟、陣頭一起辦愛情展，與社團博覽會同步，擴大曝光</li></ul></div><div class="pd-c"><i>D</i><em>執行</em><ul><li>十天展期 2,177 人次</li><li>人潮多時現場即時分流</li></ul></div><div class="pd-c"><i>C</i><em>檢核</em><ul><li>展區設計太晚和行銷討論，大圖輸出被壓縮</li><li>路權申請太晚</li><li>人員分配不明確</li><li>陣頭參拜順序沒先排</li></ul></div><div class="pd-c"><i>A</i><em>改善</em><ul><li>所有期程往前排</li><li>政府流程至少提前兩個月送件</li><li>第一次召集就講清楚分工</li><li>三方事先對齊當天流程</li></ul></div></div></div></div>
     <div class="pd-loop" data-m="0,up,.28"><span class="pd-lh">同樣的問題出現兩次，就變成固定流程</span>
       <div><b>麥克風沒電</b><small>職涯講座、冬日交換所</small><i>→</i><b>活動前一天檢查器材電力</b></div>
       <div><b>工作人員不清楚分工</b><small>職涯講座、冬日交換所、月老</small><i>→</i><b>活動前開行前分工會</b></div></div>
@@ -818,8 +877,10 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
     <div class="txt">
       <div class="kick" data-m="0,up">多元</div>
       <h2 class="h2"><span class="sl" data-b="0">不同的身分，</span><br><span class="sl" data-b="0" data-d=".4">相同的價值</span></h2>
-      <p class="lead" data-m="0,up,.15">系會幹部裡有外籍同學，也有五專部和大學部。語言、背景、年級都不一樣，一起開會、一起辦活動、一起把事情扛起來。四筆不同顏色的線，拼起來還是同一個「人」。</p>
-      <div class="tags" data-m="0,up,.25"><span class="tag o">外籍幹部</span><span class="tag">本地生</span><span class="tag">五專部</span><span class="tag">大學部</span></div>
+      <div class="tags" data-m="0,up,.12"><em>系會幹部裡有</em><span class="tag o">外籍幹部</span><span class="tag">本地生</span><span class="tag">五專部</span><span class="tag">大學部</span></div>
+      <p class="lead" data-m="0,up,.18">語言、背景、年級都不一樣。</p>
+      <ul class="tri" data-m="0,up,.24"><li>一起開會</li><li>一起辦活動</li><li>一起把事情扛起來</li></ul>
+      <p class="note" data-m="0,up,.3">四筆不同顏色的線，拼起來還是同一個「人」。</p>
     </div>
   </div></div>
 </section>
@@ -858,7 +919,9 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
     <div class="txt">
       <div class="kick" data-m="0,up">歸屬感</div>
       <h2 class="h2 sl" data-b="0">看得見的歸屬感</h2>
-      <p class="lead" data-m="0,up,.15">系服、系會旗、金屬徽章，加上一套統一的貼文公版。社費花在社員穿得到、拿得到的東西上。點卡片換一張看。</p>
+      <div class="tags" data-m="0,up,.12"><span class="tag">系服</span><span class="tag">系會旗</span><span class="tag">金屬徽章</span><span class="tag">統一的貼文公版</span></div>
+      <p class="lead" data-m="0,up,.18">社費花在社員穿得到、拿得到的東西上。</p>
+      <p class="note" data-m="0,up,.24">點卡片換一張看</p>
     </div>
   </div></div>
 </section>
@@ -908,22 +971,26 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
   <div class="bgx" style="background:radial-gradient(60% 55% at 90% 80%,#F7DCCB 0%,rgba(247,220,203,0) 62%),linear-gradient(170deg,#FBF4F1,#F1E6DD)"></div>
   <div class="ct xs" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1180px;margin:0 auto">
     <h2 class="h2 sl" data-b="0">有紀錄，才交得下去</h2>
-    <div class="gv">
-      <div class="gv-l">
-        <span class="gv-h" data-m="0,up,.1">組織怎麼長大</span>
-        <ol class="gv-tl">
-          <li data-m="0,up,.14"><b>114.03.19</b><span>社員大會通過社團組織法</span></li>
-          <li data-m="0,up,.2"><b>114.09.17</b><span>原本七個部整併成秘書處、活動部、財務部、公關部，下設策畫、設備、設計、迷因、影音、數位六組</span></li>
-          <li data-m="0,up,.26"><b>115.02.25</b><span>修正草案：秘書處增設人事科、內政科；財務部分出會計組和稽核組，分散財務風險、加強監督</span></li>
-        </ol>
+    <span class="gv-h" data-m="0,up,.08">組織怎麼長大</span>
+    <ol class="gs">
+      <li data-m="0,up,.12"><time>114.03.19</time><b>社團組織法通過</b><p>由社員大會表決</p></li>
+      <li data-m="0,up,.18"><time>114.09.17</time><b>七個部整併成四個</b>
+        <div class="chips k"><span>秘書處</span><span>活動部</span><span>財務部</span><span>公關部</span></div>
+        <div class="chips"><em>下設六組</em><span>策畫</span><span>設備</span><span>設計</span><span>迷因</span><span>影音</span><span>數位</span></div></li>
+      <li data-m="0,up,.24"><time>115.02.25</time><b>修正草案：分工再細一層</b>
+        <dl class="gs-d"><div><dt>秘書處增設</dt><dd>人事科、內政科</dd></div><div><dt>財務部分出</dt><dd>會計組、稽核組</dd></div></dl>
+        <p>分散財務風險、加強監督</p></li>
+    </ol>
+    <span class="gv-h gv-h2" data-m="0,up,.28">行政會議，每次都有決議和追蹤</span>
+    <div class="gm-row">
+      <div class="gm" data-scroll="x">
+        <div class="gm-c card" data-m="0,up,.3"><time>114.10.08</time><ul><li>檢討第一次社員大會時間太趕</li><li>茶會遊戲動線</li><li>章程修正：出席與同意門檻、學士服折扣</li><li>社辦修繕分工</li></ul></div>
+        <div class="gm-c card" data-m="0,up,.35"><time>114.10.15</time><ul><li>第二次社員大會改到 17:00</li><li>對外郵件改由秘書處審核</li><li>社辦值日生輪值</li></ul></div>
+        <div class="gm-c card" data-m="0,up,.4"><time>114.11.09</time><ul><li>運動會人力分配</li><li>系服徵稿</li><li>秘書處開始整理會議心智圖和專案進度</li></ul></div>
       </div>
-      <div class="gv-r">
-        <span class="gv-h" data-m="0,up,.1">行政會議，每次都有決議和追蹤</span>
-        <div class="gv-m card" data-m="0,up,.16"><b>114.10.08</b><p>檢討第一次社員大會時間太趕；茶會遊戲動線；章程修正（出席與同意門檻、學士服折扣）；社辦修繕分工。</p></div>
-        <div class="gv-m card" data-m="0,up,.22"><b>114.10.15</b><p>第二次社員大會改到 17:00；對外郵件改由秘書處審核；社辦值日生輪值。</p></div>
-        <div class="gv-m card" data-m="0,up,.28"><b>114.11.09</b><p>運動會人力分配；系服徵稿；秘書處開始整理會議心智圖和專案進度。</p></div>
-        <div class="gv-x card" data-m="0,up,.34"><b>40 頁</b><p>移交清冊：章程、存簿與印信、指導老師資料、幹部名冊、器材清單、改選紀錄、收支結算，一次交給下一屆。補助器材貼財產標籤、年度清查，故障音響列冊報廢。</p></div>
-      </div>
+      <div class="gx card" data-m="0,up,.45"><div class="gx-n"><b>40</b><span>頁</span></div><strong>移交清冊，一次交給下一屆</strong>
+        <div class="chips"><span>章程</span><span>存簿與印信</span><span>指導老師資料</span><span>幹部名冊</span><span>器材清單</span><span>改選紀錄</span><span>收支結算</span></div>
+        <p>補助器材貼財產標籤、年度清查；故障音響列冊報廢</p></div>
     </div>
   </div>
 </section>
@@ -1028,7 +1095,9 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
     <div class="art"><div class="fan" id="fan2"></div></div>
     <div class="txt">
       <h2 class="h2 sl" data-b="0">聽得到的聲音</h2>
-      <p class="lead" data-m="0,up,.12">意見信箱讓同學的建議有地方去。社費採訂閱制：繳第一學期享社員權利，繳第二學期加送系服，福利可以累積。</p>
+      <p class="lead" data-m="0,up,.12">意見信箱讓同學的建議有地方去。</p>
+      <span class="gv-h" data-m="0,up,.18" style="margin:10px 0 0">社費採訂閱制，福利可以累積</span>
+      <div class="sub2" data-m="0,up,.22"><div class="card"><small>繳第一學期</small><b>享社員權利</b></div><div class="card"><small>繳第二學期</small><b>加送系服</b></div></div>
     </div>
   </div></div>
 </section>
