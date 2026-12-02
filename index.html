@@ -24,10 +24,10 @@
 /* 系會展示館 v2
    一個固定的舞台，滑動只推動時間軸；每一拍都會停住，拍與拍之間用非線性曲線帶過去。
    配色固定為淺色品牌色（不跟系統深色模式），背景一律全螢幕漸層。 */
-@font-face{font-family:"LINE Seed TW";src:url(seed-100.woff2?v=17) format("woff2");font-weight:100;font-display:swap}
-@font-face{font-family:"LINE Seed TW";src:url(seed-400.woff2?v=17) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"LINE Seed TW";src:url(seed-700.woff2?v=17) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"LINE Seed TW";src:url(seed-800.woff2?v=17) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"LINE Seed TW";src:url(seed-100.woff2?v=19) format("woff2");font-weight:100;font-display:swap}
+@font-face{font-family:"LINE Seed TW";src:url(seed-400.woff2?v=19) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LINE Seed TW";src:url(seed-700.woff2?v=19) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"LINE Seed TW";src:url(seed-800.woff2?v=19) format("woff2");font-weight:800;font-display:swap}
 :root{color-scheme:light;
 --ink:#3F3520;--ink2:#6b5f49;--muted:#8a7f6c;--cream:#FBF4F1;--paper:#fffaf7;--acc:#EF8555;--acc2:#F4A468;--peach:#F7C9A8;--hair:rgba(63,53,32,.14);
 --dock:96px;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px);--gut:max(5vw,18px);
@@ -803,6 +803,77 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
 .gs{grid-template-columns:.75fr 1.4fr 1.1fr}
 @media (max-width:900px){.gs{grid-template-columns:1fr}}
 @media (max-width:760px){.tags em{flex-basis:100%}}
+
+/* ===== r19：評審後修正 ===== */
+/* 內頁標題統一基準：頂端對齊、同一個左緣 */
+@media (min-width:761px){
+  .scn:not(.ev-scn)>.ct.xs{justify-content:flex-start!important;padding-top:clamp(72px,11vh,112px)!important;gap:16px!important;max-width:1180px!important}
+  .ct.vc>:first-child{margin-top:0}.ct.vc>:last-child{margin-bottom:0}
+  .ct.xs>.h2{margin-bottom:4px}
+}
+.chap-no{-webkit-text-stroke-color:rgba(239,133,85,.3)}
+/* 公共參與：標題改細體，底色收乾淨 */
+#s-64 .bgx{background:radial-gradient(90% 70% at 50% 0%,#3d3220 0%,rgba(61,50,32,0) 70%),linear-gradient(180deg,#2a2316 0%,#1d1810 100%)}
+#s-64{color:#FFF6EC}
+.l64{font-weight:100;font-size:clamp(28px,4.4vw,62px);line-height:1.3;letter-spacing:.05em}
+.l64 small{color:#d9cdb8;font-size:clamp(14px,1.3vw,17px);line-height:1.8;margin-top:20px;max-width:40em}
+#s-64 .l64:last-child{font-size:clamp(24px,3.4vw,46px)!important;transform:translateY(-58%)}
+#s-64 .stories button{width:clamp(96px,10.5vw,150px)}
+.quote{font-weight:400;letter-spacing:.06em}
+/* 選中的分頁、部門膠囊：不用深棕色塊，改淺橘 */
+.pd-tab[aria-selected=true]{background:#F9DCC8;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(239,133,85,.55)}
+.chips.k span{background:#F9DCC8;color:var(--ink)}
+@media (min-width:761px){.pd-grid{min-height:178px}}
+@media (max-width:760px){.pd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}.pd-tab{padding:9px 12px;min-width:0}.pd-tab b{white-space:normal}}
+/* 紀錄與交接：上下兩排共用四欄格線，卡片高度跟內容 */
+@media (min-width:901px){
+  .gs{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr)!important;gap:12px!important}
+  .gs li{padding:0 20px 0 0}.gs li:nth-child(2){grid-column:span 2}
+  .gm-row{align-items:start}
+}
+.gx{background:#FCEADD;box-shadow:inset 0 0 0 1px rgba(239,133,85,.22)}
+.gx .chips span{background:rgba(255,255,255,.8)}
+.gx-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.gx-l li{position:relative;padding-left:14px;font-size:13px;line-height:1.6;color:var(--ink2)}
+.gx-l li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+/* 章程：縮圖配上名稱，跟上排四張卡同一組欄線 */
+#s-rules .lead{max-width:none}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.thumbs button{width:auto;aspect-ratio:auto;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:16px;overflow:visible;background:rgba(255,255,255,.55);box-shadow:none;text-align:left}
+.thumbs img{width:clamp(54px,6vw,84px);height:auto;aspect-ratio:3/4;border-radius:8px;flex:none;box-shadow:0 10px 20px -12px rgba(63,53,32,.6)}
+.thumbs button::after{content:attr(data-cap);font-size:14.5px;letter-spacing:.05em;color:var(--ink)}
+@media (hover:hover){.thumbs button:hover{transform:translateY(-4px)}}
+@media (max-width:760px){.dbr{display:none}.thumbs{grid-template-columns:1fr 1fr;gap:8px}.thumbs button{padding:8px 10px 8px 8px;gap:10px}.thumbs img{width:44px}.thumbs button::after{font-size:13px}}
+/* 法規閱讀室：說明緊跟標題，封面在右 */
+@media (min-width:761px){.lr-doc{grid-template-areas:"k pv" "h pv" "p pv" "m m";grid-template-rows:auto auto 1fr auto}.lr-doc p{margin-top:4px}.lr-pv{align-self:start}}
+/* 一年流程：字放大 */
+@media (min-width:1001px){.stop{padding:14px 12px;gap:7px}.stop .num{font-size:15px}.stop b{font-size:19px}.stop span{font-size:14.5px;line-height:1.6}.route{padding-top:84px}}
+/* 帳目：兩張圖等寬 */
+.fin{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.fin{grid-template-columns:1fr}.law{display:grid!important;grid-template-columns:1fr;gap:6px}.law>div{font-size:12.5px;line-height:1.5;padding:9px 12px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.law b{font-size:13.5px}}
+/* 意見與訂閱 */
+@media (min-width:761px){.sub2{max-width:600px;gap:12px}.sub2 .card{padding:18px 22px 20px}.sub2 b{font-size:30px}.sub2 small{font-size:13px}#s-voice .gv-h{font-size:14px}}
+/* 四個價值：手機卡片裡的標誌不超出卡片 */
+@media (max-width:760px){#s-vals .val .mk{width:100%!important}}
+.val{overflow:hidden}
+/* 七茶：海報邊緣漸隱，不露矩形邊 */
+#s-breeze .pf-bg,#s-breeze .whole{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+/* 部門說明：條列 */
+#sheet{width:min(92vw,480px)}
+#sheet-p{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+#sheet-p li{position:relative;padding-left:16px;line-height:1.7;color:var(--ink2);font-size:15px;text-wrap:pretty}
+#sheet-p li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+#sheet-p li b{display:block;color:var(--ink);font-weight:700}
+/* 手機活動資訊卡：照片縮小，按鈕第一眼看得到 */
+@media (max-width:760px){.ev-info .photos button{width:124px;border-radius:10px}.ev-info .photos{gap:8px;padding-bottom:4px}.ev-info .drag-hint{display:none}.ev-info{gap:10px}.ev-info .stats{gap:20px}}
+:focus:not(:focus-visible){outline:none}
+@media (min-width:761px){.lr-pv{width:78px}.lr-doc{grid-template-columns:minmax(0,1fr) 78px}.lr-doc p .ph{display:inline}.lr-doc p{text-wrap:pretty}}
+@media (min-width:1001px){.stop b{font-size:17px}}
+@media (min-width:761px){#balfig{height:clamp(150px,24vh,230px)}.gs b{font-size:26px}.gs li{gap:7px}.gm-c{padding:16px 18px 18px}.gx{padding:16px 20px 18px}.gx-n b{font-size:52px}}
+@media (min-width:901px){#s-gov>.ct{padding-top:clamp(64px,9vh,84px)!important;gap:12px!important}#s-gov .h2{font-size:clamp(34px,4.4vw,62px)}.gv-h2{margin-top:4px}
+  .gs{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr)!important}.gm-row{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr)}}
+@media (max-width:760px){.l64{font-size:clamp(22px,6.4vw,28px)}#s-64 .l64:last-child{font-size:21px!important}}
+#s-64 .stories button{width:clamp(84px,8.4vw,122px)}#s-64 .l64:last-child{transform:translateY(-68%)}.l64 small{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -990,7 +1061,7 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
       </div>
       <div class="gx card" data-m="0,up,.45"><div class="gx-n"><b>40</b><span>頁</span></div><strong>移交清冊，一次交給下一屆</strong>
         <div class="chips"><span>章程</span><span>存簿與印信</span><span>指導老師資料</span><span>幹部名冊</span><span>器材清單</span><span>改選紀錄</span><span>收支結算</span></div>
-        <p>補助器材貼財產標籤、年度清查；故障音響列冊報廢</p></div>
+        <ul class="gx-l"><li>補助器材貼財產標籤、年度清查</li><li>故障音響列冊報廢</li></ul></div>
     </div>
   </div>
 </section>
@@ -998,7 +1069,7 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
   <div class="bgx" style="background:radial-gradient(70% 60% at 10% 90%,#F7C9A8 0%,rgba(247,201,168,0) 60%),linear-gradient(160deg,#FBF4F1,#F2E4DA)"></div>
   <div class="ct xs vc" data-scroll="y" style="display:flex;flex-direction:column;justify-content:safe center;gap:18px;padding:64px var(--gut) calc(var(--dock) + 16px);max-width:1160px;margin:0 auto">
     <h2 class="h2 sl" data-b="0">照章程走</h2>
-    <p class="lead" data-m="0,up,.1">組織章程自民國 109 年成立以來修過 6 次，最近一次在 114 年 10 月的社員大會通過。每年檢討一次。</p>
+    <p class="lead" data-m="0,up,.1">組織章程自民國 109 年成立以來修過 6 次，<br class="dbr">最近一次在 114 年 10 月的社員大會通過。每年檢討一次。</p>
     <div data-m="0,up,.12"><button class="btn lawbtn" data-law="charter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg><span>翻閱完整法規：章程、組織法、財務辦法</span></button></div>
     <div class="rules">
       <div class="rule card" role="button" tabindex="0" data-law="charter:13" title="看章程第 13 條" data-m="0,up,.15"><b><span class="num">≧1</span><small> 次</small></b><span>每學期至少召開一次社員大會</span></div>
@@ -1159,10 +1230,10 @@ html.land .ct.xs{padding-top:calc(58px / var(--z,1))!important}
   </div>
 </dialog>
 <dialog id="lb" aria-label="放大檢視"><div class="lb-in"><img alt=""><div class="cap"></div></div><button class="lb-nav lb-prev" data-lbstep="-1" aria-label="上一張"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb-nav lb-next" data-lbstep="1" aria-label="下一張"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="lb-n"></span></dialog>
-<dialog id="sheet" aria-labelledby="sheet-h"><div class="card" style="position:relative"><button class="ib x" data-close aria-label="關閉"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="en" id="sheet-e"></span><h3 id="sheet-h"></h3><div class="tags" id="sheet-t"></div><p id="sheet-p"></p></div></dialog>
+<dialog id="sheet" aria-labelledby="sheet-h"><div class="card" style="position:relative"><button class="ib x" data-close aria-label="關閉"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="en" id="sheet-e"></span><h3 id="sheet-h"></h3><div class="tags" id="sheet-t"></div><ul id="sheet-p"></ul></div></dialog>
 
 <script>
-const LAYERS={"love": {"ar": 0.8, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.0266, 0.15, 0.9234, 0.2656, 0], ["L2", 0.35, 0.3744, 0.3461, 0.1144, 0], ["L3", 0.0781, 0.3531, 0.2586, 0.0719, 0], ["L4", 0.1273, 0.07, 0.7461, 0.0425, 0], ["L5", 0.7195, 0.4581, 0.2805, 0.1181, 0], ["L6", 0.4047, 0.56, 0.282, 0.0881, 0], ["L7", 0.1219, 0.6125, 0.2422, 0.0469, 0], ["L8", 0.125, 0.7081, 0.3672, 0.2238, 0], ["L9", 0.6016, 0.7081, 0.3984, 0.2919, 0], ["L10", 0.0, 0.955, 0.2656, 0.045, 0]]}, "tea": {"ar": 0.8, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.075, 0.345, 0.85, 0.4537, 0], ["L2", 0.732, 0.0362, 0.2125, 0.1669, 0], ["L3", 0.0555, 0.1519, 0.2516, 0.1288, 0], ["L4", 0.2547, 0.1556, 0.4406, 0.2137, 0], ["L5", 0.8156, 0.6388, 0.0961, 0.0781, 0], ["L6", 0.0891, 0.7188, 0.1344, 0.1081, 0], ["L7", 0.5578, 0.835, 0.3859, 0.1281, 0]]}, "meet": {"ar": 0.9762, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.0, 0.0, 1.0, 0.9469, 0], ["L2", 0.0371, 0.0281, 0.92, 0.1338, 0], ["L3", 0.3099, 0.5431, 0.3803, 0.0494, 0], ["L4", 0.0762, 0.715, 0.847, 0.1212, 0], ["L5", 0.0, 0.875, 1.0, 0.125, 0], ["L6", 0.6908, 0.1819, 0.1517, 0.2056, 0], ["L7", 0.7862, 0.5431, 0.0896, 0.0856, 0], ["L8", 0.1306, 0.1963, 0.6831, 0.47, 0]]}, "winter": {"ar": 0.7073, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0, 0, 1, 1, 1], ["L2", 0.9105, 0.122, 0.0481, 0.0973, 0], ["L3", 0.0584, 0.1287, 0.1433, 0.1013, 0], ["L4", 0.2253, 0.132, 0.1112, 0.0973, 0], ["L5", 0.3723, 0.1353, 0.1838, 0.0433, 0], ["L6", 0.0, 0.1853, 1.0, 0.7667, 0], ["L7", 0.5005, 0.1853, 0.0556, 0.0393, 0], ["L8", 0.7125, 0.9213, 0.2215, 0.0433, 0], ["L9", 0.0858, 0.1933, 0.4025, 0.2073, 0]]}, "ban": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.1575, 0.1663, 0.6808, 0.5056, 0], ["L2", 0.5817, 0.1025, 0.2658, 0.0262, 0], ["L3", 0.0, 0.1056, 0.1467, 0.2919, 0], ["L4", 0.6658, 0.7019, 0.275, 0.2269, 0], ["L5", 0.0933, 0.8081, 0.245, 0.1175, 0], ["L6", 0.4267, 0.8625, 0.1467, 0.0575, 0]]}, "grad1": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.2613, 0.0, 0.4773, 0.5953, 0], ["L2", 0.1253, 0.168, 0.0942, 0.1067, 0], ["L3", 0.5449, 0.278, 0.032, 0.086, 0], ["L4", 0.1253, 0.2913, 0.096, 0.1033, 0], ["L5", 0.4907, 0.406, 0.0436, 0.126, 0], ["L6", 0.0951, 0.844, 0.808, 0.0953, 0]]}, "grad2": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.0764, 0.0, 0.6693, 0.5953, 0], ["L2", 0.0747, 0.17, 0.1653, 0.0953, 0], ["L3", 0.4898, 0.278, 0.0444, 0.096, 0], ["L4", 0.096, 0.8393, 0.4258, 0.0947, 0], ["L5", 0.6418, 0.85, 0.2587, 0.0813, 0], ["L6", 0.7324, 0.85, 0.1671, 0.034, 0]]}, "grad3": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.2613, 0.0, 0.4773, 0.5947, 0], ["L2", 0.1289, 0.1653, 0.0871, 0.1167, 0], ["L3", 0.1182, 0.2867, 0.1129, 0.1113, 0], ["L4", 0.3476, 0.8473, 0.2409, 0.0367, 0], ["L5", 0.5396, 0.8473, 0.36, 0.0793, 0], ["L6", 0.1751, 0.8893, 0.3529, 0.0373, 0]]}, "breeze": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L10", 0.7129, 0.7219, 0.23, 0.1822, 0], ["L2", 0.1975, 0.1025, 0.7817, 0.7088, 0], ["L3", 0.825, 0.0525, 0.1104, 0.0516, 0], ["L5", 0.1217, 0.8316, 0.8179, 0.1106, 0], ["L6", 0.3071, 0.5997, 0.4817, 0.345, 0], ["L7", 0.495, 0.5981, 0.1925, 0.1, 0], ["L1", 0.0338, 0.2947, 0.9, 0.3003, 0], ["L8", 0.3529, 0.0762, 0.5554, 0.3594, 0], ["L4", 0.07, 0.0566, 0.3946, 0.7281, 0], ["L9", 0.6017, 0.5803, 0.1271, 0.0956, 0], ["LA", 0, 0, 1, 1, 2]]}, "el3": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.1351, 0.318, 0.792, 0.6113, 0], ["L3", 0.1209, 0.78, 0.1813, 0.152, 0], ["L4", 0.0853, 0.078, 0.4187, 0.0473, 0], ["L5", 0.088, 0.2067, 0.2284, 0.03, 0], ["L6", 0.4151, 0.1807, 0.1236, 0.0807, 0], ["L7", 0.3378, 0.852, 0.2062, 0.074, 0], ["L8", 0.0844, 0.1347, 0.2338, 0.062, 0]]}, "el1": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.1025, 0.0819, 0.6492, 0.1444, 0], ["L2", 0.1033, 0.2425, 0.4708, 0.0381, 0], ["L3", 0.1183, 0.4119, 0.1725, 0.1831, 0], ["L4", 0.8542, 0.3369, 0.0508, 0.5962, 0], ["L5", 0.0492, 0.2537, 0.8308, 0.7462, 0]]}, "el2": {"ar": 0.75, "L": [["L0", 0, 0, 1, 1, 1], ["L1", 0.0758, 0.0875, 0.0367, 0.2519, 0], ["L2", 0.5575, 0.0813, 0.3692, 0.1631, 0], ["L3", 0.7958, 0.3144, 0.1292, 0.3631, 0], ["L4", 0.8008, 0.7137, 0.1183, 0.2706, 0], ["L5", 0.3525, 0.7056, 0.065, 0.0281, 0], ["L6", 0.0375, 0.08, 0.7475, 0.92, 0]]}};
+const LAYERS={"love":{"ar":0.8,"L":[["L0",0,0,1,1,1],["L1",0.0266,0.15,0.9234,0.2656,0],["L2",0.35,0.3744,0.3461,0.1144,0],["L3",0.0781,0.3531,0.2586,0.0719,0],["L4",0.1273,0.07,0.7461,0.0425,0],["L5",0.7195,0.4581,0.2805,0.1181,0],["L6",0.4047,0.56,0.282,0.0881,0],["L7",0.1219,0.6125,0.2422,0.0469,0],["L8",0.125,0.7081,0.3672,0.2238,0],["L9",0.6016,0.7081,0.3984,0.2919,0],["L10",0.0,0.955,0.2656,0.045,0]]},"tea":{"ar":0.8,"L":[["L0",0,0,1,1,1],["L1",0.075,0.345,0.85,0.4537,0],["L2",0.732,0.0362,0.2125,0.1669,0],["L3",0.0555,0.1519,0.2516,0.1288,0],["L4",0.2547,0.1556,0.4406,0.2137,0],["L5",0.8156,0.6388,0.0961,0.0781,0],["L6",0.0891,0.7188,0.1344,0.1081,0],["L7",0.5578,0.835,0.3859,0.1281,0]]},"meet":{"ar":0.9762,"L":[["L0",0,0,1,1,1],["L1",0.0,0.0,1.0,0.9469,0],["L2",0.0371,0.0281,0.92,0.1338,0],["L3",0.3099,0.5431,0.3803,0.0494,0],["L4",0.0762,0.715,0.847,0.1212,0],["L5",0.0,0.875,1.0,0.125,0],["L6",0.6908,0.1819,0.1517,0.2056,0],["L7",0.7862,0.5431,0.0896,0.0856,0],["L8",0.1306,0.1963,0.6831,0.47,0]]},"winter":{"ar":0.7073,"L":[["L0",0,0,1,1,1],["L1",0,0,1,1,1],["L2",0.9105,0.122,0.0481,0.0973,0],["L3",0.0584,0.1287,0.1433,0.1013,0],["L4",0.2253,0.132,0.1112,0.0973,0],["L5",0.3723,0.1353,0.1838,0.0433,0],["L6",0.0,0.1853,1.0,0.7667,0],["L7",0.5005,0.1853,0.0556,0.0393,0],["L8",0.7125,0.9213,0.2215,0.0433,0],["L9",0.0858,0.1933,0.4025,0.2073,0]]},"ban":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.1571,0.1666,0.6821,0.5056,0],["L2",0.5817,0.1025,0.2658,0.0262,0],["L3",0.0,0.1056,0.1467,0.2919,0],["L4",0.6658,0.7019,0.275,0.2269,0],["L5",0.0933,0.8081,0.245,0.1175,0],["L6",0.4267,0.8625,0.1467,0.0575,0]]},"grad1":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.2613,0.0,0.4773,0.5953,0],["L2",0.1253,0.168,0.0942,0.1067,0],["L3",0.5449,0.278,0.032,0.086,0],["L4",0.1253,0.2913,0.096,0.1033,0],["L5",0.4907,0.406,0.0436,0.126,0],["L6",0.0951,0.844,0.808,0.0953,0]]},"grad2":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.0764,0.0,0.6693,0.5953,0],["L2",0.0747,0.17,0.1653,0.0953,0],["L3",0.4898,0.278,0.0444,0.096,0],["L4",0.096,0.8393,0.4258,0.0947,0],["L5",0.6418,0.85,0.2587,0.0813,0],["L6",0.7324,0.85,0.1671,0.034,0]]},"grad3":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.2613,0.0,0.4773,0.5947,0],["L2",0.1289,0.1653,0.0871,0.1167,0],["L3",0.1182,0.2867,0.1129,0.1113,0],["L4",0.3476,0.8473,0.2409,0.0367,0],["L5",0.5396,0.8473,0.36,0.0793,0],["L6",0.1751,0.8893,0.3529,0.0373,0]]},"breeze":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L10",0.7129,0.7219,0.23,0.1822,0],["L2",0.1975,0.1025,0.7817,0.7088,0],["L3",0.825,0.0525,0.1104,0.0516,0],["L5",0.1217,0.8316,0.8179,0.1106,0],["L6",0.3071,0.5997,0.4817,0.345,0],["L7",0.495,0.5981,0.1925,0.1,0],["L1",0.0338,0.2947,0.9,0.3003,0],["L8",0.3529,0.0762,0.5554,0.3594,0],["L4",0.07,0.0566,0.3946,0.7281,0],["L9",0.6017,0.5803,0.1271,0.0956,0],["LA",0,0,1,1,2]]},"el3":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.1351,0.318,0.792,0.6113,0],["L3",0.1209,0.78,0.1813,0.152,0],["L4",0.0853,0.078,0.4187,0.0473,0],["L5",0.088,0.2067,0.2284,0.03,0],["L6",0.4151,0.1807,0.1236,0.0807,0],["L7",0.3378,0.852,0.2062,0.074,0],["L8",0.0844,0.1347,0.2338,0.062,0]]},"el1":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.1025,0.0819,0.6492,0.1444,0],["L2",0.1033,0.2425,0.4708,0.0381,0],["L3",0.1183,0.4119,0.1725,0.1831,0],["L4",0.8542,0.3369,0.0508,0.5962,0],["L5",0.0492,0.2537,0.8308,0.7462,0]]},"el2":{"ar":0.75,"L":[["L0",0,0,1,1,1],["L1",0.0758,0.0875,0.0367,0.2519,0],["L2",0.5575,0.0813,0.3692,0.1631,0],["L3",0.7958,0.3144,0.1292,0.3631,0],["L4",0.8008,0.7137,0.1183,0.2706,0],["L5",0.3525,0.7056,0.065,0.0281,0],["L6",0.0375,0.08,0.7475,0.92,0]]}};
 </script>
 <script>
 {
@@ -1198,11 +1269,11 @@ const EVENTS=[
   bg:"radial-gradient(70% 60% at 75% 78%,rgba(246,222,141,.85),rgba(246,222,141,0) 62%),radial-gradient(50% 40% at 10% 10%,rgba(247,201,168,.5),rgba(247,201,168,0) 60%),linear-gradient(180deg,#FBF4F1,#F8EEDC)"},
  {k:"breeze",t:"七茶的微風",d:"2026.10.14",kick:"2026.10.14　M 棟集賢廳 4F",line:"七個系，一場茶會。資管、行流、電機、工管資、電子、資工、高福一起為新生辦的跨系交流。",
   stats:[[7,"","系聯合"]],tags:[["跨系合辦",1],["新生交流"]],frames:["breeze"],tr:"wipeR",hero:"L1",joint:1,
-  bg:"#FFFFFF"}];
+  bg:"radial-gradient(70% 55% at 80% 10%,rgba(196,244,210,.8),rgba(196,244,210,0) 62%),linear-gradient(170deg,#EEFBF1,#FBF7F2)"}];
 const ELECTION={k:"el",t:"學生代表改選",d:"2026.05.13",kick:"2026.05.13　三合一選舉",line:"系學會會長和學生會、學生議會同一天改選。系會做投票連結、政見摘要和宣傳，讓每一票都投得清楚。",
   stats:[],tags:[["線上投票",1],["政見摘要"],["無記名"]],frames:["el1","el2"],main:0,tr:"iris",hero:"L5",wm:"ELECTION",
   pol:["系上資源、組織高度再整合","系學生會文化改革與深耕","追蹤世代轉型動態並應用"],
-  bg:"#EE8454"};
+  bg:"radial-gradient(70% 60% at 28% 18%,#F5A078 0%,rgba(245,160,120,0) 62%),linear-gradient(180deg,#EE8454,#E6703F)"};
 const VALUES=[["勇氣","敢做沒做過的事"],["人本","先想到人，再想到事"],["同理","站到對方的位置想"],["責任","選擇了，就做到底"]];
 const DICON={"議員代表": ["M12 4v16", "M7 20h10", "M4 7h16", "M7 7l-3 6.5a3 3 0 0 0 6 0L7 7", "M17 7l-3 6.5a3 3 0 0 0 6 0L17 7"], "秘書處": ["M9 3.5h6v3H9z", "M8 5H5.5v15.5h13V5H16", "M8.5 11h7", "M8.5 14.5h7", "M8.5 18h4"], "活動部": ["M6 21V4", "M6 4.5h11l-2.5 4 2.5 4H6", "M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"], "財務部": ["M4 20.5h16", "M7 20.5v-6", "M12 20.5V10", "M17 20.5v-8.5", "M5 10.5l5-4 4 2.5 5-5", "M15.5 4h3.5v3.5"], "公關部": ["M3.5 10v4.5h3.5l6.5 5V5L7 10z", "M16.5 9a4 4 0 0 1 0 6.5", "M19 6.5a8 8 0 0 1 0 11.5"]};
 const DEPTS=[
@@ -1225,7 +1296,7 @@ const maskSVG=(id,i,cls="")=>`<mask id="${id}" maskUnits="userSpaceOnUse" x="80"
 function evHTML(e,i){
   const frames=e.frames.map((f,j)=>{const D=LAYERS[f];
     const obs=(e.joint&&!e.onlyHero?`<img class="pf-bg" data-src="img/L/${f}_L0.webp" alt="">`:"")+D.L.map((l,o)=>{if(l[5]===2)return `<img class="whole" data-src="img/L/${f}_${l[0]}.webp" alt="" style="left:${l[1]*100}%;top:${l[2]*100}%;width:${l[3]*100}%;height:${l[4]*100}%${e.onlyHero?";-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect":""}">`;if(l[5])return "";if((e.skip||[]).includes(l[0]))return "";
-      const fx=[],full=l[3]>.97&&l[4]>.9;if(!full&&![].concat(e.hero).includes(l[0])){if(l[1]<.006)fx.push("to right");if(l[1]+l[3]>.994)fx.push("to left");if(l[2]<.006)fx.push("to bottom");if(l[2]+l[4]>.994)fx.push("to top")}
+      const fx=[],full=l[3]>.97&&l[4]>.9;if(!full&&l[3]<.97&&![].concat(e.hero).includes(l[0])){if(l[1]<.006)fx.push("to right");if(l[1]+l[3]>.994)fx.push("to left");if(l[2]<.006)fx.push("to bottom");if(l[2]+l[4]>.994)fx.push("to top")}
       const mk=fx.length?`;-webkit-mask-image:${fx.map(d=>`linear-gradient(${d},transparent,#000 38%)`).join(",")};mask-image:${fx.map(d=>`linear-gradient(${d},transparent,#000 38%)`).join(",")};-webkit-mask-composite:source-in;mask-composite:intersect`:"";
       return `<img class="ob" data-o="${l[0]}" data-src="img/L/${f}_${l[0]}.webp" alt="" style="left:${l[1]*100}%;top:${l[2]*100}%;width:${l[3]*100}%;height:${l[4]*100}%${mk}">`}).join("");
     return `<div class="pf${e.paper?" paper":""}" data-f="${f}"${e.frames.length>1&&j===(e.main||0)?' style="z-index:2"':""}>${obs}</div>`}).join("");
@@ -1332,7 +1403,7 @@ function evGeo(s){const e=s.ev,F=$$(".pf",s.el),nF=F.length,mi=e.main||0,ar=LAYE
     const w=Math.min(vw*.42,580);Object.assign(info.style,{left:(vw*.53)+"px",width:w+"px",top:(T+AH/2)+"px",transform:"translateY(-50%)",maxHeight:(AH-10)+"px"});
   }else{
     if(nF===2){h0=Math.min(AH*.485,vw*.74/ar);const w0=h0*ar,sx=Math.max(0,(vw-w0-28)/2);F.forEach((_,j)=>f0.push({cx:vw/2+(j?1:-1)*sx,cy:T+AH*(.25+.5*j),s:1,r:0}))}
-    else{h0=Math.min(AH*.97,vw*.94/ar);F.forEach((_,j)=>{const o=j-mi;f0.push({cx:vw/2+o*vw*.66,cy:T+AH/2,s:o?.82:1,r:o*8})})}
+    else{h0=Math.min(AH*.97,vw*.94/ar);F.forEach((_,j)=>{const o=j-mi;f0.push({cx:vw/2+o*vw*1.02,cy:T+AH/2,s:o?.82:1,r:o*8})})}
     h1=nF===2?Math.min(AH*.3,vw*.92/(1.74*ar)):Math.min(AH*(vh<700?.34:.4),vw*.62/ar);F.forEach((_,j)=>{const o=j-mi-(nF===2&&mi===0?.5:0);f1.push({cx:vw/2+o*h1*ar*(nF===2?.88:.62),cy:T+h1/2+4,s:h1/h0*(o?.8:1),r:o*8})});
     const top=T+h1+14;Object.assign(info.style,{left:"12px",width:(vw-24)+"px",top:top+"px",transform:"none",maxHeight:(B-top-4)+"px"});
   }
@@ -1343,6 +1414,14 @@ function evGeo(s){const e=s.ev,F=$$(".pf",s.el),nF=F.length,mi=e.main||0,ar=LAYE
         d:.06+rnd()*.26,r:(rnd()-.5)*28,big:l[3]*l[4]>.25}});
     const hs=obs.filter(o=>o.hero);if(hs.length){const L=Math.min(...hs.map(o=>o.ox-o.w/w/2)),Rr=Math.max(...hs.map(o=>o.ox+o.w/w/2)),T=Math.min(...hs.map(o=>o.oy-o.hh/h/2)),B=Math.max(...hs.map(o=>o.oy+o.hh/h/2));
       const g={ox:(L+Rr)/2,oy:(T+B)/2,w:(Rr-L)*w,hh:(B-T)*h};hs.forEach(o=>o.g=g)}
+    // 貼在一起的小物件（同一塊文字）綁成一組，浮動時整組一起動，才不會互相壓到
+    {const n=obs.length,par=obs.map((_,i)=>i),find=i=>par[i]===i?i:(par[i]=find(par[i])),ok=o=>!o.big&&!o.hero;
+      for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(!ok(obs[p])||!ok(obs[q]))continue;const A=obs[p].l,B=obs[q].l;
+        if(Math.max(A[1],B[1])-Math.min(A[1]+A[3],B[1]+B[3])<.03&&Math.max(A[2],B[2])-Math.min(A[2]+A[4],B[2]+B[4])<.035)par[find(p)]=find(q)}
+      const G={};obs.forEach((o,i)=>(G[find(i)]=G[find(i)]||[]).push(o));
+      Object.values(G).forEach(g=>{const x0=Math.min(...g.map(o=>o.l[1])),x1=Math.max(...g.map(o=>o.l[1]+o.l[3])),y0=Math.min(...g.map(o=>o.l[2])),y1=Math.max(...g.map(o=>o.l[2]+o.l[4]));
+        const gx=(x0+x1)/2-.5,gy=(y0+y1)/2-.5,ph=g[0].depth*7+g[0].ox*5,ra=Math.min(1.4,.69/Math.max((x1-x0)*ar,y1-y0));
+        g.forEach(o=>{o.ph=ph;o.ra=ra;o.ux=(o.ox-gx)*w;o.uy=(o.oy-gy)*h})})}
     return {el,w,h,f0:f0[j],f1:f1[j],obs,main:j===mi}});
   s.mx=0;s.my=0;s.ex=s.ex||0;s.exT=s.exT||0;}
 
@@ -1409,7 +1488,9 @@ const HK=2.4;function evFx(s,L){const ex=s.ex,mxs=s.mx,mys=s.my,m=eIO(clamp(L)),
       if(T<3.2){let p;if(o.hero){const g=o.g,a=clamp(T/.55),b2=clamp((T-.95)/.75);op=a;const e=eOut(b2),ccx=vw/2-(a0.cx+g.ox*f.w),ccy=vh*.46-(a0.cy+g.oy*f.h),S0=Math.max(1.25,Math.min(2.2,vw*.8/g.w,vh*.5/g.hh))*(1.1-.1*eOut(a));
           ts=mix(S0,1,e);tx=ccx*(1-e)*inv+(o.ox-g.ox)*f.w*(ts-1);ty=ccy*(1-e)*inv+(o.oy-g.oy)*f.h*(ts-1);tr=(s.ev.k==="el"?-12:0)*(1-eOut(a))}
         else{p=clamp((T-1.2-o.d*1.8)/.95);const e=eOut(p);op=clamp(p*3);const D=big*(.42+o.depth*.4);tx=o.dx*D*(1-e)*inv;ty=o.dy*D*(1-e)*inv;ts=mix(o.big?1.5:1.25,1,e);tr=o.r*(1-e)}}
-      if(!RM&&s.t0!=null&&!s.ev.joint){const A=clamp((T-2.4)/1.2),ph=o.depth*7+o.ox*5;if(o.hero)ts*=1+A*.014*Math.sin(T*1.2);else{tx+=A*Math.cos(T*.7+ph)*5*inv;ty+=A*Math.sin(T*.95+ph)*8*inv;tr+=A*Math.sin(T*.6+ph)*1.4}}
+      if(!RM&&s.t0!=null&&!s.ev.joint){const A=clamp((T-2.4)/1.2),ph=o.ph;if(o.hero)ts*=1+A*.014*Math.sin(T*1.2);else{const th=A*Math.sin(T*.6+ph)*o.ra,c=th*.01745;
+        // 幅度跟著海報在畫面上的大小縮放（手機的小海報不會晃到字疊字），整組繞同一個中心轉
+        tx+=A*Math.cos(T*.7+ph)*Math.min(5*inv,f.w*.0095)-o.uy*c;ty+=A*Math.sin(T*.95+ph)*Math.min(8*inv,f.h*.0115)+o.ux*c;tr+=th}}
       op*=fadeIn;if(wOp>=1||(s.ev.onlyHero&&wOp>0&&T>1.95))op=0;
       if(q>0){const p=clamp((q-o.depth*.25)/.6),e=eIn(p),D=big*(.5+o.depth*.6);tx+=o.dx*D*e*inv;ty+=(o.dy*D*.6-vh*.35)*e*inv;ts*=1+e*(.3+o.depth*.5);tr+=o.r*e*.6;op*=1-e*e}
       const z=o.depth*((s.ev.joint?0:40)*(mob?0:1)+ex*360)*clamp(L);
@@ -1543,7 +1624,7 @@ document.addEventListener("click",e=>{const t=e.target;
   const lst=t.closest("[data-lbstep]");if(lst){lbStep(+lst.dataset.lbstep);return}
   const lb=t.closest("[data-lb]");if(lb){openLb(lb.dataset.lb,lb.dataset.cap,lb);return}
   const ex=t.closest("[data-explode]");if(ex){const s=SC.find(x=>x.el.contains(ex));s.exT=s.exT?0:1;$("span",ex).textContent=s.exT?"收回圖層":"拆開圖層";Sfx.play(s.exT?"open":"back");dirty=true;return}
-  const dp=t.closest("[data-dept]");if(dp){const d=DEPTS[+dp.dataset.dept];$("#sheet-h").textContent=d.n;$("#sheet-t").innerHTML=d.s.map(x=>`<span class="tag">${esc(x)}</span>`).join("");$("#sheet-p").textContent=d.d;$("#sheet").showModal();return}
+  const dp=t.closest("[data-dept]");if(dp){const d=DEPTS[+dp.dataset.dept];$("#sheet-h").textContent=d.n;$("#sheet-t").innerHTML=d.s.map(x=>`<span class="tag">${esc(x)}</span>`).join("");$("#sheet-p").innerHTML=d.d.split(/[；。]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.{2,6}?(?:科|組))(.+)$/);return m?`<li><b>${esc(m[1])}</b>${esc(m[2].replace(/^[是，]/,""))}</li>`:`<li>${esc(x)}</li>`}).join("");$("#sheet").showModal();return}
   const st=t.closest("[data-stop]");if(st){routeTo(+st.dataset.stop);return}
   const v=t.closest("[data-v]");if(v){valCycle(false);valShow(+v.dataset.v);return}
   const fc=t.closest("[data-card]");if(fc){const f=fc.parentElement,n=f.children.length;f._k=(f._k+1)%n;layFan(f,1);return}
@@ -1600,7 +1681,7 @@ function valShow(i,quiet){vCur=i;$$("#vbig .vmp").forEach((p,k)=>{p.style.transi
   $$("#vbig .vp").forEach((u,k)=>u.setAttribute("fill",k===i?"#EF8555":"#3F3520"));
   $$("#vgrid .val").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
   const n=$("#vname");n.textContent=VALUES[i][0]+"："+VALUES[i][1];n.removeAttribute("aria-label");reSplit(n);slOff(n);requestAnimationFrame(()=>requestAnimationFrame(()=>slOn(n)));if(!quiet)Sfx.play("tab")}
-let vT0=null;function valCycle(on){clearInterval(vTimer);clearTimeout(vT0);vTimer=null;vT0=null;if(!on)return;let i=-1;const tick=()=>{i=(i+1)%4;valShow(i,1)};vT0=setTimeout(tick,500);vTimer=setInterval(tick,2600)}
+let vT0=null;function valCycle(on){clearInterval(vTimer);clearTimeout(vT0);vTimer=null;vT0=null;if(!on)return;let i=-1;const tick=()=>{i=(i+1)%4;valShow(i,1)};vT0=setTimeout(tick,500);vTimer=setInterval(tick,3600)}
 function reSplit(el){const txt=el.textContent;el.textContent=txt;el.setAttribute("aria-label",txt);const f=document.createDocumentFragment();for(const ch of txt){const w=document.createElement("span");w.className="w";const c=document.createElement("span");c.className="c";c.textContent=ch;w.appendChild(c);f.appendChild(w)}el.textContent="";el.appendChild(f)}
 $$(".vmp").forEach(p=>{p.style.strokeDasharray="1 1";p.style.strokeDashoffset=1});
 /* 一年流程 */
